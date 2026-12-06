@@ -116,15 +116,22 @@
           '<div class="chat-header-info">' +
             '<span class="chat-header-avatar"><span class="fab-zalo-text">Zalo</span></span>' +
             '<div>' +
-              '<div class="chat-header-title">Zalo</div>' +
-              '<div class="chat-header-status">Kênh kết nối nhanh</div>' +
+              '<div class="chat-header-title">Kết nối qua Zalo</div>' +
+              '<div class="chat-header-status">Phản hồi nhanh</div>' +
             '</div>' +
           '</div>' +
           '<button class="chat-close-btn" type="button" data-close-panel aria-label="Đóng">×</button>' +
         '</div>' +
-        '<div class="chat-notice-body">' +
-          '<div class="chat-notice-icon">Zalo</div>' +
-          '<div class="chat-notice-text">Chưa hỗ trợ tính năng này</div>' +
+        '<div class="chat-zalo-body">' +
+          '<div class="chat-zalo-qr-wrap">' +
+            '<img class="chat-zalo-qr" src="./assets/images/zalo-qr.jpg" alt="Mã QR Zalo 0374 357 997" />' +
+          '</div>' +
+          '<div class="chat-zalo-hint">Quét mã QR bằng ứng dụng Zalo trên điện thoại</div>' +
+          '<div class="chat-zalo-phone-row">' +
+            '<span class="chat-zalo-phone">0374 357 997</span>' +
+            '<button class="chat-zalo-copy" type="button" data-copy-zalo="0374357997">Sao chép</button>' +
+          '</div>' +
+          '<a class="chat-zalo-cta" href="https://zalo.me/0374357997" target="_blank" rel="noopener noreferrer">Mở Zalo chat ngay</a>' +
         '</div>' +
       '</div>' +
 
@@ -269,6 +276,20 @@
     }
 
     renderAiSpace();
+
+    var copyZaloBtn = wrapper.querySelector("[data-copy-zalo]");
+    if (copyZaloBtn) {
+      copyZaloBtn.addEventListener("click", function () {
+        var phone = copyZaloBtn.getAttribute("data-copy-zalo");
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(phone).catch(function () {});
+        }
+        copyZaloBtn.textContent = "Đã chép ✓";
+        window.setTimeout(function () {
+          copyZaloBtn.textContent = "Sao chép";
+        }, 1800);
+      });
+    }
 
     var resetAiBtn = wrapper.querySelector("[data-reset-ai]");
     if (resetAiBtn) {

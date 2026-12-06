@@ -61,7 +61,7 @@ KIẾN TRÚC & THÔNG TIN CHI TIẾT VỀ WEBSITE HIỆN TẠI:
   - Khung thông tin liên hệ cuối trang: Email lienhe@mamda-agri.vn, Điện thoại 0900 000 000, Khu vực triển khai toàn quốc (ưu tiên mô hình thí điểm), Giờ làm việc Thứ 2 đến Thứ 7 từ 08:00 đến 17:30.
 
 3. Hướng dẫn thao tác 3 nút nổi góc dưới bên phải màn hình:
-- Nút Zalo (màu xanh dương): Hiện tại hệ thống chưa hỗ trợ kết nối Zalo trực tiếp.
+- Nút Zalo (màu xanh dương): Mở khung kết nối Zalo gồm mã QR để quét nhanh, số điện thoại 0374 357 997 (có nút sao chép) và nút mở chat Zalo trực tiếp qua zalo.me/0374357997.
 - Nút Message (màu xanh lá): Mở khung trò chuyện trực tiếp với tư vấn viên.
 - Nút Trợ lý AI (màu nâu đất, biểu tượng Robot): Mở khung chat với chính bạn để hỏi đáp nhanh về dự án, sản phẩm, dịch vụ và cách dùng web.
 - Trên điện thoại, người dùng có thể bấm nút "Menu" ở góc trên bên phải để mở danh sách 3 trang, và bấm nút dấu nhân (×) hoặc phím Esc để đóng khung chat.
