@@ -125,6 +125,7 @@
         '<div class="chat-zalo-body">' +
           '<div class="chat-zalo-qr-wrap">' +
             '<img class="chat-zalo-qr" src="./assets/images/zalo-qr.jpg" alt="Mã QR Zalo 0374 357 997" />' +
+            '<img class="chat-zalo-qr-avatar" src="./assets/images/zalo-avatar.jpg" alt="Ảnh đại diện Zalo" />' +
           '</div>' +
           '<div class="chat-zalo-hint">Quét mã QR bằng ứng dụng Zalo trên điện thoại</div>' +
           '<div class="chat-zalo-phone-row">' +
