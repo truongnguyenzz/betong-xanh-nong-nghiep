@@ -915,7 +915,7 @@ p {
   position: fixed;
   right: 88px;
   bottom: 22px;
-  width: 344px;
+  width: 368px;
   max-width: calc(100vw - 32px);
   background-color: var(--white);
   border: 1px solid var(--gray-border);
@@ -1038,7 +1038,7 @@ p {
 
 /* Conversation Space */
 .chat-messages {
-  height: 290px;
+  height: 330px;
   padding: 16px;
   background-color: var(--bg-soft);
   overflow-y: auto;
@@ -1089,13 +1089,23 @@ p {
 }
 
 .chat-bubble {
-  max-width: 78%;
-  padding: 9px 12px;
+  max-width: 82%;
+  padding: 10px 13px;
   border-radius: 12px;
   font-size: 0.875rem;
-  line-height: 1.55;
+  line-height: 1.58;
   word-wrap: break-word;
   white-space: pre-line;
+}
+
+.chat-bubble strong {
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.chat-bubble em {
+  font-style: italic;
+  color: var(--earth-dark);
 }
 
 .chat-bubble--typing {

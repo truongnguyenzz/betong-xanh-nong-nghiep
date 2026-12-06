@@ -51,6 +51,25 @@
       '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>'
   };
 
+  function escapeHtml(str) {
+    return String(str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
+  function formatBotHtml(text) {
+    var safe = escapeHtml(text);
+    // Chuyển **in đậm** và *in nghiêng* thành thẻ HTML sạch, loại bỏ mọi ký tự * hoặc # thô còn sót
+    safe = safe.replace(/\*\*([^*\n]+?)\*\*/g, "<strong>$1</strong>");
+    safe = safe.replace(/(^|[\s(])\*([^*\n]+?)\*(?=[\s).,!?:;]|$)/g, "$1<em>$2</em>");
+    safe = safe.replace(/\*/g, "");
+    safe = safe.replace(/^\s{0,3}#{1,6}\s+/gm, "");
+    return safe;
+  }
+
   function createChatRow(sender, text, channel) {
     var row = document.createElement("div");
     row.className = "chat-row " + (sender === "user" ? "chat-row--user" : "chat-row--bot");
@@ -72,7 +91,11 @@
 
     var bubble = document.createElement("div");
     bubble.className = "chat-bubble";
-    bubble.textContent = text;
+    if (sender === "bot" && channel === "ai") {
+      bubble.innerHTML = formatBotHtml(text);
+    } else {
+      bubble.textContent = text;
+    }
 
     if (sender === "user") {
       row.appendChild(bubble);

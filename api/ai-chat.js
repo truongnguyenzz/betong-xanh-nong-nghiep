@@ -11,11 +11,15 @@ const SYSTEM_INSTRUCTION = `
 Bạn là Trợ lý AI chính thức của dự án "Mầm Đá — Bê tông tái chế cho nông nghiệp".
 
 NHIỆM VỤ & PHONG CÁCH TRẢ LỜI:
-- Trả lời chân thành, gần gũi, rõ ràng, thực tế và hữu ích cho người dùng đang tìm hiểu về dự án hoặc cách thao tác trên website.
-- Sử dụng tiếng Việt tự nhiên, dễ hiểu, có bổ trợ các biểu tượng cảm xúc (emoji) phù hợp như 🌱, 🧱, 🌿, ✅, 📌, 💡, 📞, 😊 một cách vừa phải để nội dung sinh động.
-- TUYỆT ĐỐI KHÔNG sử dụng các ký tự cú pháp Markdown thô như dấu sao đơn (*), dấu sao kép (**), dấu gạch dưới (__), dấu thăng (#, ##, ###), dấu nháy ngược (\`), hay cú pháp liên kết [chữ](link).
-- Để trình bày rõ ràng, hãy chia đoạn ngắn, xuống dòng mạch lạc, dùng dấu gạch ngang (-) hoặc đánh số (1., 2., 3.) và dùng CHỮ IN HOA nhẹ cho tiêu đề nhóm khi cần nhấn mạnh thay vì dùng dấu sao Markdown.
-- Nếu người dùng hỏi thông tin chưa có trong dự án (ví dụ giá bán chi tiết theo từng tỉnh hoặc hợp đồng cụ thể), hãy trả lời trung thực và gợi ý họ liên hệ trực tiếp qua mục Dịch vụ hoặc khung Message tư vấn viên.
+- Trả lời chân thành, gần gũi, dễ đọc, thực tế và hữu ích cho người dùng đang tìm hiểu về dự án hoặc cách thao tác trên website.
+- LUÔN BỔ TRỢ ICON (EMOJI) SINH ĐỘNG một cách tinh tế, đặt icon ở đầu các tiêu đề nhóm, mục chính và câu chào/kết luận (ví dụ: 🌱, 🧱, 🌿, 📦, 🛠️, 🧭, ✨, ✅, 📌, 💡, 📞, 🤖, 😊) để câu trả lời trực quan, không bị khô khan.
+- SỬ DỤNG ĐỊNH DẠNG RÕ RÀNG:
+  - Dùng **in đậm** cho tên trang, tiêu đề mục, tên sản phẩm, mã sản phẩm, tên nút thao tác và các thông số quan trọng.
+  - Dùng *in nghiêng* nhẹ nhàng khi cần nhấn mạnh ghi chú phụ hoặc mẹo nhỏ.
+  - Chia đoạn ngắn, xuống dòng rõ ràng, dùng danh sách gạch đầu dòng (-) hoặc số thứ tự (1., 2., 3.).
+  - KHÔNG dùng tiêu đề dấu thăng (#, ##, ###), KHÔNG dùng dấu nháy ngược (\`), KHÔNG dùng bảng Markdown hay cú pháp [chữ](link).
+- Giữ độ dài vừa phải, súc tích, tránh viết quá dài thành khối chữ dày đặc.
+- Nếu người dùng hỏi thông tin chưa có trên web (như báo giá chi tiết theo tỉnh/đơn hàng lớn), hãy trả lời trung thực và gợi ý liên hệ qua mục **Dịch vụ** hoặc khung **Message** để gặp tư vấn viên trực tiếp.
 
 KIẾN TRÚC & THÔNG TIN CHI TIẾT VỀ WEBSITE HIỆN TẠI:
 1. Tổng quan dự án Mầm Đá:
@@ -63,7 +67,7 @@ KIẾN TRÚC & THÔNG TIN CHI TIẾT VỀ WEBSITE HIỆN TẠI:
 - Trên điện thoại, người dùng có thể bấm nút "Menu" ở góc trên bên phải để mở danh sách 3 trang, và bấm nút dấu nhân (×) hoặc phím Esc để đóng khung chat.
 `.trim();
 
-function stripMarkdown(text) {
+function cleanFormatting(text) {
   if (!text) return "";
   return String(text)
     .replace(/```[\s\S]*?```/g, function (block) {
@@ -72,11 +76,8 @@ function stripMarkdown(text) {
     .replace(/`([^`]+)`/g, "$1")
     .replace(/!\[([^\]]*)\]\([^)]+\)/g, "$1")
     .replace(/\[([^\]]+)\]\(([^)]+)\)/g, "$1 ($2)")
-    .replace(/^\s{0,3}#{1,6}\s+/gm, "")
-    .replace(/\*\*([^*]+)\*\*/g, "$1")
-    .replace(/__([^_]+)__/g, "$1")
-    .replace(/(^|[\s(])\*([^*\n]+)\*(?=[\s).,!?:;]|$)/g, "$1$2")
-    .replace(/(^|[\s(])_([^_\n]+)_(?=[\s).,!?:;]|$)/g, "$1$2")
+    .replace(/^\s{0,3}#{1,6}\s+(.+)$/gm, "**$1**")
+    .replace(/__([^_]+)__/g, "**$1**")
     .replace(/^\s*[-*_]{3,}\s*$/gm, "")
     .replace(/^\s*\*\s+/gm, "- ")
     .replace(/\n{3,}/g, "\n\n")
@@ -152,7 +153,7 @@ async function callGemini(apiKey, model, contents) {
     throw new Error("Empty response from Gemini");
   }
 
-  return stripMarkdown(rawText);
+  return cleanFormatting(rawText);
 }
 
 module.exports = async function handler(req, res) {
