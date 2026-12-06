@@ -748,3 +748,446 @@ p {
     border-bottom-color: var(--gray-light);
   }
 }
+
+/* ==========================================================================
+   Floating Action Buttons (Zalo, Message, AI) & Chat Widget
+   ========================================================================== */
+
+@keyframes fab-pulse {
+  0% {
+    transform: scale(1);
+    opacity: 0.55;
+  }
+  70% {
+    transform: scale(1.38);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.38);
+    opacity: 0;
+  }
+}
+
+@keyframes fab-wiggle {
+  0%, 82%, 100% {
+    transform: rotate(0deg);
+  }
+  86% {
+    transform: rotate(-8deg);
+  }
+  90% {
+    transform: rotate(8deg);
+  }
+  94% {
+    transform: rotate(-5deg);
+  }
+  97% {
+    transform: rotate(4deg);
+  }
+}
+
+.chat-dock {
+  position: fixed;
+  right: 22px;
+  bottom: 22px;
+  z-index: 120;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 12px;
+}
+
+.fab-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.fab-btn {
+  position: relative;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  border: 2px solid var(--white);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--white);
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(36, 40, 35, 0.16);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.fab-btn::before {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  border-radius: 50%;
+  background-color: inherit;
+  z-index: -1;
+  animation: fab-pulse 2.4s cubic-bezier(0.24, 0, 0.38, 1) infinite;
+}
+
+.fab-btn:hover {
+  transform: translateY(-2px) scale(1.06);
+  box-shadow: 0 8px 20px rgba(36, 40, 35, 0.22);
+}
+
+.fab-btn.is-active {
+  transform: scale(1.05);
+}
+
+.fab-btn.is-active::before {
+  animation: none;
+  opacity: 0;
+}
+
+.fab-btn--zalo {
+  background-color: #0068ff;
+}
+
+.fab-btn--zalo::before {
+  animation-delay: 0s;
+}
+
+.fab-btn--message {
+  background-color: var(--green);
+}
+
+.fab-btn--message::before {
+  animation-delay: 0.8s;
+}
+
+.fab-btn--ai {
+  background-color: var(--earth);
+}
+
+.fab-btn--ai::before {
+  animation-delay: 1.6s;
+}
+
+.fab-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  animation: fab-wiggle 4.5s ease-in-out infinite;
+}
+
+.fab-btn--message .fab-icon {
+  animation-delay: 1.5s;
+}
+
+.fab-btn--ai .fab-icon {
+  animation-delay: 3s;
+}
+
+.fab-zalo-text {
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1;
+}
+
+.fab-tooltip {
+  position: absolute;
+  right: 62px;
+  top: 50%;
+  transform: translateY(-50%) translateX(6px);
+  background-color: var(--ink);
+  color: var(--white);
+  font-size: 0.78rem;
+  font-weight: 500;
+  padding: 5px 10px;
+  border-radius: var(--radius-sm);
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.18s ease, transform 0.18s ease;
+}
+
+.fab-btn:hover .fab-tooltip {
+  opacity: 1;
+  transform: translateY(-50%) translateX(0);
+}
+
+/* Chat Pop-up Panel */
+.chat-panel {
+  position: fixed;
+  right: 88px;
+  bottom: 22px;
+  width: 344px;
+  max-width: calc(100vw - 32px);
+  background-color: var(--white);
+  border: 1px solid var(--gray-border);
+  border-radius: 12px;
+  box-shadow: 0 12px 32px rgba(36, 40, 35, 0.16);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  opacity: 0;
+  transform: translateY(14px) scale(0.97);
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  z-index: 125;
+}
+
+.chat-panel.is-open {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  pointer-events: auto;
+}
+
+.chat-panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 16px;
+  color: var(--white);
+}
+
+.chat-panel--zalo .chat-panel-header {
+  background-color: #0068ff;
+}
+
+.chat-panel--message .chat-panel-header {
+  background-color: var(--green);
+}
+
+.chat-panel--ai .chat-panel-header {
+  background-color: var(--earth);
+}
+
+.chat-header-info {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.chat-header-avatar {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.2);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.chat-header-title {
+  font-size: 0.94rem;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.chat-header-status {
+  font-size: 0.75rem;
+  opacity: 0.9;
+}
+
+.chat-close-btn {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: none;
+  background-color: rgba(255, 255, 255, 0.18);
+  color: var(--white);
+  font-size: 1.1rem;
+  line-height: 1;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.15s ease;
+}
+
+.chat-close-btn:hover {
+  background-color: rgba(255, 255, 255, 0.3);
+}
+
+/* Zalo Notice State */
+.chat-notice-body {
+  padding: 36px 24px;
+  text-align: center;
+  background-color: var(--bg-soft);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.chat-notice-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background-color: #e6f0ff;
+  color: #0068ff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+
+.chat-notice-text {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+/* Conversation Space */
+.chat-messages {
+  height: 290px;
+  padding: 16px;
+  background-color: var(--bg-soft);
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.chat-row {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  max-width: 100%;
+}
+
+.chat-row--bot {
+  justify-content: flex-start;
+}
+
+.chat-row--user {
+  justify-content: flex-end;
+}
+
+.chat-avatar {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  border: 1px solid var(--gray-border);
+}
+
+.chat-avatar--agent {
+  background-color: var(--green-tint);
+  color: var(--green-dark);
+}
+
+.chat-avatar--ai {
+  background-color: var(--earth-tint);
+  color: var(--earth-dark);
+}
+
+.chat-avatar--user {
+  background-color: var(--gray-light);
+  color: var(--ink);
+}
+
+.chat-bubble {
+  max-width: 78%;
+  padding: 9px 12px;
+  border-radius: 12px;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  word-wrap: break-word;
+}
+
+.chat-row--bot .chat-bubble {
+  background-color: var(--white);
+  color: var(--ink);
+  border: 1px solid var(--gray-border);
+  border-bottom-left-radius: 4px;
+}
+
+.chat-row--user .chat-bubble {
+  background-color: var(--green);
+  color: var(--white);
+  border-bottom-right-radius: 4px;
+}
+
+.chat-panel--ai .chat-row--user .chat-bubble {
+  background-color: var(--earth);
+}
+
+/* Text Input Cell */
+.chat-input-form {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  background-color: var(--white);
+  border-top: 1px solid var(--gray-border);
+}
+
+.chat-input {
+  flex: 1;
+  min-width: 0;
+  padding: 9px 12px;
+  font-family: inherit;
+  font-size: 0.875rem;
+  color: var(--ink);
+  background-color: var(--bg-soft);
+  border: 1px solid var(--gray-border);
+  border-radius: 20px;
+  outline: none;
+}
+
+.chat-input:focus {
+  border-color: var(--green);
+  background-color: var(--white);
+}
+
+.chat-panel--ai .chat-input:focus {
+  border-color: var(--earth);
+}
+
+.chat-send-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: none;
+  background-color: var(--green);
+  color: var(--white);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background-color 0.15s ease;
+}
+
+.chat-send-btn:hover {
+  background-color: var(--green-dark);
+}
+
+.chat-panel--ai .chat-send-btn {
+  background-color: var(--earth);
+}
+
+.chat-panel--ai .chat-send-btn:hover {
+  background-color: var(--earth-dark);
+}
+
+@media (max-width: 640px) {
+  .chat-dock {
+    right: 14px;
+    bottom: 14px;
+  }
+
+  .fab-btn {
+    width: 48px;
+    height: 48px;
+  }
+
+  .chat-panel {
+    right: 14px;
+    bottom: 184px;
+    width: calc(100vw - 28px);
+  }
+}
+
