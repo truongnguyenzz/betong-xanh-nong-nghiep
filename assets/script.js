@@ -234,19 +234,95 @@
       }
     });
 
+    // Conversation history for AI channel
+    var aiHistory = [];
+    var aiPending = false;
+
     // Handle sending messages in Message & AI panels
     wrapper.querySelectorAll("[data-chat-form]").forEach(function (form) {
       form.addEventListener("submit", function (event) {
         event.preventDefault();
         var channel = form.getAttribute("data-chat-form");
         var input = form.querySelector(".chat-input");
+        var sendBtn = form.querySelector(".chat-send-btn");
         var value = input.value.trim();
         if (!value) return;
 
         var space = wrapper.querySelector('[data-messages="' + channel + '"]');
-        space.appendChild(createChatRow("user", value, channel));
-        space.scrollTop = space.scrollHeight;
+
+        if (channel !== "ai") {
+          space.appendChild(createChatRow("user", value, channel));
+          space.scrollTop = space.scrollHeight;
+          input.value = "";
+          return;
+        }
+
+        if (aiPending) return;
+        aiPending = true;
         input.value = "";
+        input.disabled = true;
+        if (sendBtn) sendBtn.disabled = true;
+
+        space.appendChild(createChatRow("user", value, "ai"));
+
+        var typingRow = createChatRow("bot", "Đang trả lời...", "ai");
+        var typingBubble = typingRow.querySelector(".chat-bubble");
+        if (typingBubble) typingBubble.classList.add("chat-bubble--typing");
+        space.appendChild(typingRow);
+        space.scrollTop = space.scrollHeight;
+
+        fetch("/api/ai-chat", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            message: value,
+            history: aiHistory
+          })
+        })
+          .then(function (res) {
+            return res.json().then(function (data) {
+              return { ok: res.ok, data: data };
+            });
+          })
+          .then(function (result) {
+            if (typingRow.parentNode) {
+              typingRow.parentNode.removeChild(typingRow);
+            }
+
+            if (result.ok && result.data && result.data.reply) {
+              var replyText = result.data.reply;
+              aiHistory.push({ role: "user", text: value });
+              aiHistory.push({ role: "model", text: replyText });
+              if (aiHistory.length > 12) {
+                aiHistory = aiHistory.slice(-12);
+              }
+              space.appendChild(createChatRow("bot", replyText, "ai"));
+            } else {
+              var errText =
+                (result.data && result.data.error) ||
+                "Trợ lý AI tạm thời chưa phản hồi được. Bạn vui lòng thử lại sau ít phút nhé 🌱";
+              space.appendChild(createChatRow("bot", errText, "ai"));
+            }
+          })
+          .catch(function () {
+            if (typingRow.parentNode) {
+              typingRow.parentNode.removeChild(typingRow);
+            }
+            space.appendChild(
+              createChatRow(
+                "bot",
+                "Không thể kết nối tới máy chủ trợ lý AI lúc này. Bạn vui lòng kiểm tra mạng và thử lại nhé 🌱",
+                "ai"
+              )
+            );
+          })
+          .finally(function () {
+            aiPending = false;
+            input.disabled = false;
+            if (sendBtn) sendBtn.disabled = false;
+            input.focus();
+            space.scrollTop = space.scrollHeight;
+          });
       });
     });
   }

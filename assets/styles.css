@@ -1093,8 +1093,19 @@ p {
   padding: 9px 12px;
   border-radius: 12px;
   font-size: 0.875rem;
-  line-height: 1.5;
+  line-height: 1.55;
   word-wrap: break-word;
+  white-space: pre-line;
+}
+
+.chat-bubble--typing {
+  color: var(--gray-muted);
+  font-style: italic;
+}
+
+.chat-send-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
 }
 
 .chat-row--bot .chat-bubble {

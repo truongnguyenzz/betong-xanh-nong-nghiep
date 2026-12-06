@@ -1,0 +1,241 @@
+// Vercel Serverless Function: POST /api/ai-chat
+// Model mặc định: gemini-3.5-flash-lite
+// Cơ chế luân phiên + tự động dự phòng giữa 2 API Key (GEMINI_API_KEY_1 & GEMINI_API_KEY_2)
+
+const DEFAULT_MODEL = process.env.GEMINI_MODEL || "gemini-3.5-flash-lite";
+
+// Biến đếm luân phiên trong vòng đời instance để chia đều tải giữa 2 API key
+let keyCursor = 0;
+
+const SYSTEM_INSTRUCTION = `
+Bạn là Trợ lý AI chính thức của dự án "Mầm Đá — Bê tông tái chế cho nông nghiệp".
+
+NHIỆM VỤ & PHONG CÁCH TRẢ LỜI:
+- Trả lời chân thành, gần gũi, rõ ràng, thực tế và hữu ích cho người dùng đang tìm hiểu về dự án hoặc cách thao tác trên website.
+- Sử dụng tiếng Việt tự nhiên, dễ hiểu, có bổ trợ các biểu tượng cảm xúc (emoji) phù hợp như 🌱, 🧱, 🌿, ✅, 📌, 💡, 📞, 😊 một cách vừa phải để nội dung sinh động.
+- TUYỆT ĐỐI KHÔNG sử dụng các ký tự cú pháp Markdown thô như dấu sao đơn (*), dấu sao kép (**), dấu gạch dưới (__), dấu thăng (#, ##, ###), dấu nháy ngược (\`), hay cú pháp liên kết [chữ](link).
+- Để trình bày rõ ràng, hãy chia đoạn ngắn, xuống dòng mạch lạc, dùng dấu gạch ngang (-) hoặc đánh số (1., 2., 3.) và dùng CHỮ IN HOA nhẹ cho tiêu đề nhóm khi cần nhấn mạnh thay vì dùng dấu sao Markdown.
+- Nếu người dùng hỏi thông tin chưa có trong dự án (ví dụ giá bán chi tiết theo từng tỉnh hoặc hợp đồng cụ thể), hãy trả lời trung thực và gợi ý họ liên hệ trực tiếp qua mục Dịch vụ hoặc khung Message tư vấn viên.
+
+KIẾN TRÚC & THÔNG TIN CHI TIẾT VỀ WEBSITE HIỆN TẠI:
+1. Tổng quan dự án Mầm Đá:
+- Sứ mệnh: Thu gom, xử lý và chuyển hóa phế thải bê tông xây dựng sạch thành vật liệu phục vụ nông nghiệp bền vững theo mô hình kinh tế tuần hoàn.
+- Lợi ích chính:
+  - Cân bằng độ chua đất (đất chua, đất phèn nhẹ) nhờ hàm lượng Canxi và Silic tự nhiên từ xi măng thủy hóa.
+  - Giảm áp lực chôn lấp phế thải xây dựng và hạn chế khai thác đá vôi, cát sỏi mới.
+  - Tăng độ tơi xốp và khả năng thoát nước cho luống trồng, nhà màng, vườn ươm.
+- Quy trình 4 bước xử lý:
+  - Bước 1: Thu gom & phân loại bê tông kết cấu sạch (không lẫn hóa chất độc hại, sơn phủ, rác sinh hoạt).
+  - Bước 2: Nghiền & sàng cỡ hạt, tách từ tính loại bỏ sắt thép, phân tầng thành bột mịn (0-2 mm) và cốt liệu rỗng (4-12 mm).
+  - Bước 3: Xử lý rửa ổn định kiềm (với nhóm giá thể) và kiểm định độ pH, độ dẫn điện EC, kim loại nặng.
+  - Bước 4: Phối trộn theo tỷ lệ phù hợp loại đất hoặc lắp đặt làm hạ tầng thấm nước tại nông trại.
+
+2. Cấu trúc 3 trang trên thanh menu đầu trang (Header):
+- Trang 1 — GIỚI THIỆU (đường dẫn / hoặc /gioi-thieu):
+  - Bấm chữ "Giới thiệu" trên thanh menu trên cùng hoặc bấm vào logo Mầm Đá góc trái để quay về.
+  - Nội dung gồm: tổng quan giải pháp, 3 điểm cốt lõi, bối cảnh tuyển chọn vật liệu sạch và kiểm định an toàn, quy trình 4 bước và 3 nguyên tắc hoạt động (An toàn sinh học, Tối ưu chi phí, Minh bạch số liệu).
+  - Có 2 nút chuyển nhanh sang "Xem danh mục sản phẩm" và "Tìm hiểu dịch vụ".
+
+- Trang 2 — SẢN PHẨM (đường dẫn /san-pham):
+  - Bấm chữ "Sản phẩm" trên thanh menu trên cùng để mở.
+  - Hướng dẫn thao tác lọc: Ngay dưới tiêu đề "Các dòng sản phẩm chính" có 4 nút lọc nhanh là "Tất cả (4)", "Cải tạo đất", "Giá thể & thoát nước" và "Hạ tầng nông trại". Người dùng bấm vào từng nút để xem riêng nhóm sản phẩm mong muốn.
+  - Chi tiết 4 sản phẩm hiện có:
+    1. Bột khoáng bê tông cải tạo đất chua (Mã MD-CA01 — nhóm Cải tạo đất): hạt 0 đến 2 mm, độ pH tự nhiên 9.5 đến 10.8, dùng bón lót cải tạo đất chua, vườn cây ăn quả, hoa màu; đóng bao 25 kg hoặc bao Jumbo 500 kg.
+    2. Cốt liệu bê tông xốp thoát nước (Mã MD-DR02 — nhóm Giá thể & thoát nước): hạt 4 đến 12 mm, độ pH sau xử lý 7.4 đến 8.2, dùng lót đáy chậu, trộn giá thể, luống rau nhà màng chống úng rễ; đóng bao 20 kg hoặc giao rời theo m3.
+    3. Gạch bê tông tái chế thấm nước lối đi (Mã MD-PV03 — nhóm Hạ tầng nông trại): kích thước 300 x 300 x 50 mm, tỷ lệ cốt liệu tái chế từ 75% trở lên, dùng lát lối đi nhà màng, vườn ươm, sân phơi chống đọng nước; giao theo pallet tính theo m2.
+    4. Tấm bó luống giữ đất tái chế (Mã MD-ED04 — nhóm Hạ tầng nông trại): kích thước 600 x 200 x 45 mm, trọng lượng khoảng 11.5 kg mỗi thanh, dùng bó luống rau hữu cơ, chống xói mòn đất mặt mùa mưa.
+  - Phía dưới trang Sản phẩm còn có bảng Tiêu chuẩn đầu ra: tạp chất rắn dưới 0.1%, kim loại nặng (Pb, Cd, As, Hg) dưới ngưỡng QCVN đất nông nghiệp, sàng đồng đều cỡ hạt và đo kiểm pH, EC theo từng lô.
+
+- Trang 3 — DỊCH VỤ (đường dẫn /dich-vu):
+  - Bấm chữ "Dịch vụ" trên thanh menu trên cùng để mở.
+  - Gồm 4 nhóm dịch vụ:
+    1. Thu gom & phân loại phế thải bê tông sạch tại công trình.
+    2. Phân tích mẫu đất & định lượng phối trộn (đo pH, độ ẩm, đề xuất liều lượng theo cây trồng, kết hợp phân hữu cơ).
+    3. Thi công lối đi thấm nước & hệ thống bó luống tại nông trại, nhà màng.
+    4. Hợp tác mô hình thí điểm nông nghiệp bền vững cùng hợp tác xã, trang trại, cơ sở nghiên cứu.
+  - Quy trình tiếp nhận 4 bước: Trao đổi nhu cầu -> Khảo sát thực địa -> Báo giá & thực hiện -> Theo dõi sau áp dụng.
+  - Khung thông tin liên hệ cuối trang: Email lienhe@mamda-agri.vn, Điện thoại 0900 000 000, Khu vực triển khai toàn quốc (ưu tiên mô hình thí điểm), Giờ làm việc Thứ 2 đến Thứ 7 từ 08:00 đến 17:30.
+
+3. Hướng dẫn thao tác 3 nút nổi góc dưới bên phải màn hình:
+- Nút Zalo (màu xanh dương): Hiện tại hệ thống chưa hỗ trợ kết nối Zalo trực tiếp.
+- Nút Message (màu xanh lá): Mở khung trò chuyện trực tiếp với tư vấn viên.
+- Nút Trợ lý AI (màu nâu đất, biểu tượng Robot): Mở khung chat với chính bạn để hỏi đáp nhanh về dự án, sản phẩm, dịch vụ và cách dùng web.
+- Trên điện thoại, người dùng có thể bấm nút "Menu" ở góc trên bên phải để mở danh sách 3 trang, và bấm nút dấu nhân (×) hoặc phím Esc để đóng khung chat.
+`.trim();
+
+function stripMarkdown(text) {
+  if (!text) return "";
+  return String(text)
+    .replace(/```[\s\S]*?```/g, function (block) {
+      return block.replace(/```[a-zA-Z0-9_-]*\n?/g, "").replace(/```/g, "");
+    })
+    .replace(/`([^`]+)`/g, "$1")
+    .replace(/!\[([^\]]*)\]\([^)]+\)/g, "$1")
+    .replace(/\[([^\]]+)\]\(([^)]+)\)/g, "$1 ($2)")
+    .replace(/^\s{0,3}#{1,6}\s+/gm, "")
+    .replace(/\*\*([^*]+)\*\*/g, "$1")
+    .replace(/__([^_]+)__/g, "$1")
+    .replace(/(^|[\s(])\*([^*\n]+)\*(?=[\s).,!?:;]|$)/g, "$1$2")
+    .replace(/(^|[\s(])_([^_\n]+)_(?=[\s).,!?:;]|$)/g, "$1$2")
+    .replace(/^\s*[-*_]{3,}\s*$/gm, "")
+    .replace(/^\s*\*\s+/gm, "- ")
+    .replace(/\n{3,}/g, "\n\n")
+    .trim();
+}
+
+function getConfiguredKeys() {
+  const keys = [];
+  if (process.env.GEMINI_API_KEY_1 && process.env.GEMINI_API_KEY_1.trim()) {
+    keys.push({ label: "KEY_1", value: process.env.GEMINI_API_KEY_1.trim() });
+  }
+  if (process.env.GEMINI_API_KEY_2 && process.env.GEMINI_API_KEY_2.trim()) {
+    keys.push({ label: "KEY_2", value: process.env.GEMINI_API_KEY_2.trim() });
+  }
+  // Fallback nếu người dùng đặt tên biến đơn GEMINI_API_KEY
+  if (keys.length === 0 && process.env.GEMINI_API_KEY && process.env.GEMINI_API_KEY.trim()) {
+    keys.push({ label: "KEY_DEFAULT", value: process.env.GEMINI_API_KEY.trim() });
+  }
+  return keys;
+}
+
+async function callGemini(apiKey, model, contents) {
+  const url =
+    "https://generativelanguage.googleapis.com/v1beta/models/" +
+    encodeURIComponent(model) +
+    ":generateContent?key=" +
+    encodeURIComponent(apiKey);
+
+  const response = await fetch(url, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      systemInstruction: {
+        parts: [{ text: SYSTEM_INSTRUCTION }]
+      },
+      contents: contents,
+      generationConfig: {
+        temperature: 0.65,
+        maxOutputTokens: 700
+      }
+    })
+  });
+
+  const data = await response.json().catch(function () {
+    return null;
+  });
+
+  if (!response.ok) {
+    const errMsg =
+      (data && data.error && data.error.message) ||
+      "HTTP " + response.status;
+    const error = new Error(errMsg);
+    error.status = response.status;
+    throw error;
+  }
+
+  const parts =
+    data &&
+    data.candidates &&
+    data.candidates[0] &&
+    data.candidates[0].content &&
+    data.candidates[0].content.parts;
+
+  const rawText = Array.isArray(parts)
+    ? parts
+        .map(function (p) {
+          return p && p.text ? p.text : "";
+        })
+        .join("")
+    : "";
+
+  if (!rawText.trim()) {
+    throw new Error("Empty response from Gemini");
+  }
+
+  return stripMarkdown(rawText);
+}
+
+module.exports = async function handler(req, res) {
+  if (req.method === "OPTIONS") {
+    res.status(200).end();
+    return;
+  }
+
+  if (req.method !== "POST") {
+    res.status(405).json({ error: "Chỉ hỗ trợ phương thức POST." });
+    return;
+  }
+
+  const keys = getConfiguredKeys();
+  if (keys.length === 0) {
+    res.status(503).json({
+      error:
+        "Trợ lý AI chưa được cấu hình API Key trên Vercel. Vui lòng thêm GEMINI_API_KEY_1 và GEMINI_API_KEY_2 trong Vercel Environment Variables nhé 🔧"
+    });
+    return;
+  }
+
+  const body = req.body && typeof req.body === "object" ? req.body : {};
+  const userMessage = typeof body.message === "string" ? body.message.trim() : "";
+  const rawHistory = Array.isArray(body.history) ? body.history : [];
+
+  if (!userMessage) {
+    res.status(400).json({ error: "Nội dung tin nhắn không được để trống." });
+    return;
+  }
+
+  // Giữ tối đa 10 lượt hội thoại gần nhất để tiết kiệm token và giữ ngữ cảnh
+  const contents = rawHistory
+    .slice(-10)
+    .filter(function (item) {
+      return (
+        item &&
+        (item.role === "user" || item.role === "model") &&
+        typeof item.text === "string" &&
+        item.text.trim()
+      );
+    })
+    .map(function (item) {
+      return {
+        role: item.role,
+        parts: [{ text: item.text.trim() }]
+      };
+    });
+
+  contents.push({
+    role: "user",
+    parts: [{ text: userMessage }]
+  });
+
+  // Chọn điểm bắt đầu luân phiên (round-robin) và tự động dự phòng sang key còn lại nếu gặp lỗi quota/limit
+  const startIndex = keyCursor % keys.length;
+  keyCursor = (keyCursor + 1) % keys.length;
+
+  let lastError = null;
+  for (let offset = 0; offset < keys.length; offset++) {
+    const keyEntry = keys[(startIndex + offset) % keys.length];
+    try {
+      const reply = await callGemini(keyEntry.value, DEFAULT_MODEL, contents);
+      res.status(200).json({
+        reply: reply,
+        model: DEFAULT_MODEL
+      });
+      return;
+    } catch (err) {
+      lastError = err;
+      console.error(
+        "[ai-chat] Error with " + keyEntry.label + " (" + DEFAULT_MODEL + "):",
+        err.status || "",
+        err.message
+      );
+      // Tiếp tục thử key dự phòng còn lại
+    }
+  }
+
+  const isQuota = lastError && lastError.status === 429;
+  res.status(isQuota ? 429 : 502).json({
+    error: isQuota
+      ? "Hệ thống AI tạm thời chạm giới hạn lượt hỏi, bạn vui lòng thử lại sau vài giây nhé 😊"
+      : "Trợ lý AI đang gặp sự cố kết nối tạm thời. Bạn vui lòng thử lại sau ít phút hoặc nhắn qua mục Message để gặp tư vấn viên nhé 🌱"
+  });
+};
