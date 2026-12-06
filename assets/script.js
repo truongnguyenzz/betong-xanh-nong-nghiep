@@ -155,7 +155,10 @@
               '<div class="chat-header-status">Hỗ trợ tự động</div>' +
             '</div>' +
           '</div>' +
-          '<button class="chat-close-btn" type="button" data-close-panel aria-label="Đóng">×</button>' +
+          '<div class="chat-header-actions">' +
+            '<button class="chat-close-btn" type="button" data-reset-ai title="Cuộc trò chuyện mới" aria-label="Xóa lịch sử trò chuyện AI">↻</button>' +
+            '<button class="chat-close-btn" type="button" data-close-panel aria-label="Đóng">×</button>' +
+          '</div>' +
         '</div>' +
         '<div class="chat-messages" data-messages="ai"></div>' +
         '<form class="chat-input-form" data-chat-form="ai">' +
@@ -183,7 +186,11 @@
 
     document.body.appendChild(wrapper);
 
-    // Default greeting messages
+    // Default greeting messages & AI localStorage persistence (TTL: 5 hours)
+    var AI_STORAGE_KEY = "mamda_ai_chat_v1";
+    var AI_TTL_MS = 5 * 60 * 60 * 1000; // 5 giờ
+    var AI_GREETING = "Xin chào, bạn cần tôi giúp gì nào 🤖";
+
     var messageSpace = wrapper.querySelector('[data-messages="message"]');
     var aiSpace = wrapper.querySelector('[data-messages="ai"]');
 
@@ -195,13 +202,81 @@
       )
     );
 
-    aiSpace.appendChild(
-      createChatRow(
-        "bot",
-        "Xin chào, bạn cần tôi giúp gì nào 🤖",
-        "ai"
-      )
-    );
+    function loadAiHistory() {
+      try {
+        var raw = window.localStorage.getItem(AI_STORAGE_KEY);
+        if (!raw) return [];
+        var parsed = JSON.parse(raw);
+        if (
+          !parsed ||
+          typeof parsed.updatedAt !== "number" ||
+          !Array.isArray(parsed.history)
+        ) {
+          window.localStorage.removeItem(AI_STORAGE_KEY);
+          return [];
+        }
+        if (Date.now() - parsed.updatedAt > AI_TTL_MS) {
+          window.localStorage.removeItem(AI_STORAGE_KEY);
+          return [];
+        }
+        return parsed.history.filter(function (item) {
+          return (
+            item &&
+            (item.role === "user" || item.role === "model") &&
+            typeof item.text === "string" &&
+            item.text.trim()
+          );
+        });
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function saveAiHistory(list) {
+      try {
+        window.localStorage.setItem(
+          AI_STORAGE_KEY,
+          JSON.stringify({
+            updatedAt: Date.now(),
+            history: list.slice(-20)
+          })
+        );
+      } catch (e) {
+        // Bỏ qua nếu trình duyệt chặn localStorage
+      }
+    }
+
+    function clearAiHistory() {
+      aiHistory = [];
+      try {
+        window.localStorage.removeItem(AI_STORAGE_KEY);
+      } catch (e) {}
+      renderAiSpace();
+    }
+
+    var aiHistory = loadAiHistory();
+    var aiPending = false;
+
+    function renderAiSpace() {
+      aiSpace.innerHTML = "";
+      aiSpace.appendChild(createChatRow("bot", AI_GREETING, "ai"));
+      aiHistory.forEach(function (item) {
+        aiSpace.appendChild(
+          createChatRow(item.role === "user" ? "user" : "bot", item.text, "ai")
+        );
+      });
+      aiSpace.scrollTop = aiSpace.scrollHeight;
+    }
+
+    renderAiSpace();
+
+    var resetAiBtn = wrapper.querySelector("[data-reset-ai]");
+    if (resetAiBtn) {
+      resetAiBtn.addEventListener("click", function () {
+        if (aiPending) return;
+        clearAiHistory();
+      });
+    }
 
     var openButtons = wrapper.querySelectorAll("[data-open-panel]");
     var panels = {
@@ -235,6 +310,17 @@
         targetBtn.classList.add("is-active");
       }
 
+      if (key === "ai") {
+        // Kiểm tra lại thời hạn 5h mỗi khi mở khung AI
+        var freshHistory = loadAiHistory();
+        if (freshHistory.length === 0 && aiHistory.length > 0) {
+          aiHistory = [];
+          renderAiSpace();
+        } else {
+          aiSpace.scrollTop = aiSpace.scrollHeight;
+        }
+      }
+
       var input = panels[key].querySelector(".chat-input");
       if (input) {
         input.focus();
@@ -256,10 +342,6 @@
         closeAllPanels();
       }
     });
-
-    // Conversation history for AI channel
-    var aiHistory = [];
-    var aiPending = false;
 
     // Handle sending messages in Message & AI panels
     wrapper.querySelectorAll("[data-chat-form]").forEach(function (form) {
@@ -316,9 +398,10 @@
               var replyText = result.data.reply;
               aiHistory.push({ role: "user", text: value });
               aiHistory.push({ role: "model", text: replyText });
-              if (aiHistory.length > 12) {
-                aiHistory = aiHistory.slice(-12);
+              if (aiHistory.length > 20) {
+                aiHistory = aiHistory.slice(-20);
               }
+              saveAiHistory(aiHistory);
               space.appendChild(createChatRow("bot", replyText, "ai"));
             } else {
               var errText =

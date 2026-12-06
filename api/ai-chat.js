@@ -99,6 +99,24 @@ function getConfiguredKeys() {
   return keys;
 }
 
+function getCurrentVietnamTimeText() {
+  const now = new Date();
+  const timeStr = new Intl.DateTimeFormat("vi-VN", {
+    timeZone: "Asia/Ho_Chi_Minh",
+    hour: "2-digit",
+    minute: "2-digit",
+    hour12: false
+  }).format(now);
+  const dateStr = new Intl.DateTimeFormat("vi-VN", {
+    timeZone: "Asia/Ho_Chi_Minh",
+    weekday: "long",
+    day: "2-digit",
+    month: "2-digit",
+    year: "numeric"
+  }).format(now);
+  return timeStr + ", " + dateStr + " (Giờ Việt Nam, UTC+7)";
+}
+
 async function callGemini(apiKey, model, contents) {
   const url =
     "https://generativelanguage.googleapis.com/v1beta/models/" +
@@ -106,12 +124,20 @@ async function callGemini(apiKey, model, contents) {
     ":generateContent?key=" +
     encodeURIComponent(apiKey);
 
+  const dynamicInstruction =
+    SYSTEM_INSTRUCTION +
+    "\n\nTHỜI GIAN THỰC TẾ HIỆN TẠI:\n" +
+    "- Bây giờ là: " +
+    getCurrentVietnamTimeText() +
+    ".\n" +
+    "- Khi người dùng hỏi mấy giờ rồi, hôm nay ngày mấy/thứ mấy, hoặc hỏi hiện tại có đang trong giờ làm việc (Thứ 2 đến Thứ 7, 08:00 - 17:30) hay không, hãy trả lời trực tiếp và chính xác dựa theo mốc thời gian thực tế này (không được nói là không xem được giờ).";
+
   const response = await fetch(url, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({
       systemInstruction: {
-        parts: [{ text: SYSTEM_INSTRUCTION }]
+        parts: [{ text: dynamicInstruction }]
       },
       contents: contents,
       generationConfig: {

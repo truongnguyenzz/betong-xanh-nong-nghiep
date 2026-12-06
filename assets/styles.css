@@ -986,6 +986,12 @@ p {
   opacity: 0.9;
 }
 
+.chat-header-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
 .chat-close-btn {
   width: 28px;
   height: 28px;
@@ -993,7 +999,7 @@ p {
   border: none;
   background-color: rgba(255, 255, 255, 0.18);
   color: var(--white);
-  font-size: 1.1rem;
+  font-size: 1.05rem;
   line-height: 1;
   cursor: pointer;
   display: inline-flex;
