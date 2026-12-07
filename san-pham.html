@@ -8,6 +8,13 @@
     name="description"
     content="Danh mục sản phẩm từ bê tông tái chế cho nông nghiệp: bột khoáng cải tạo đất chua, giá thể thoát nước, gạch thấm nước lối đi và tấm bó luống."
   />
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://betong-xanh-nong-nghiep.vercel.app/san-pham" />
+  <meta property="og:title" content="Sản phẩm — Mầm Đá | Vật liệu nông nghiệp từ bê tông tái chế" />
+  <meta property="og:description" content="Bột khoáng MD-CA01, cốt liệu thoát nước MD-DR02, gạch thấm nước MD-PV03, tấm bó luống MD-ED04 và công cụ tính liều lượng cải tạo đất." />
+  <meta property="og:image" content="https://betong-xanh-nong-nghiep.vercel.app/assets/images/products-overview.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
@@ -43,9 +50,13 @@
       </button>
 
       <nav class="main-nav" id="main-navigation" aria-label="Điều hướng chính" data-nav-menu>
-        <a class="nav-link" href="./index.html">Giới thiệu</a>
-        <a class="nav-link is-active" href="./san-pham.html" aria-current="page">Sản phẩm</a>
-        <a class="nav-link" href="./dich-vu.html">Dịch vụ</a>
+        <a class="nav-link" href="./index.html" data-i18n="nav.about">Giới thiệu</a>
+        <a class="nav-link is-active" href="./san-pham.html" aria-current="page" data-i18n="nav.products">Sản phẩm</a>
+        <a class="nav-link" href="./dich-vu.html" data-i18n="nav.services">Dịch vụ</a>
+        <div class="lang-switch" role="group" aria-label="Chọn ngôn ngữ">
+          <button class="lang-btn is-active" type="button" data-set-lang="vi">VI</button>
+          <button class="lang-btn" type="button" data-set-lang="en">EN</button>
+        </div>
       </nav>
     </div>
   </header>
@@ -55,9 +66,9 @@
     <section class="page-header">
       <div class="container page-header-grid">
         <div>
-          <span class="eyebrow">Danh mục sản phẩm</span>
-          <h1 class="page-title">Vật liệu nông nghiệp từ bê tông tái chế</h1>
-          <p class="section-desc">
+          <span class="eyebrow" data-i18n="products.eyebrow">Danh mục sản phẩm</span>
+          <h1 class="page-title" data-i18n="products.title">Vật liệu nông nghiệp từ bê tông tái chế</h1>
+          <p class="section-desc" data-i18n="products.desc">
             Các dòng vật liệu được nghiền sàng, xử lý ổn định kiềm và phân loại theo đúng mục đích
             sử dụng: từ cải tạo đất trồng, phối trộn giá thể đến hoàn thiện hạ tầng thấm nước trong
             nông trại.
@@ -307,11 +318,14 @@
             </p>
 
             <div class="calc-actions">
-              <button class="btn btn--primary" type="button" data-ask-ai-calc>
+              <button class="btn btn--primary" type="button" data-ask-ai-calc data-i18n="calc.askAi">
                 Hỏi Trợ lý AI về kết quả này
               </button>
-              <button class="btn btn--outline" type="button" data-open-zalo-calc>
+              <button class="btn btn--outline" type="button" data-open-zalo-calc data-i18n="calc.zalo">
                 Gửi qua Zalo tư vấn
+              </button>
+              <button class="btn btn--outline" type="button" data-print-calc data-i18n="calc.printPdf">
+                Xuất phiếu kết quả (PDF)
               </button>
             </div>
           </div>

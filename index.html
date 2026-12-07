@@ -8,6 +8,13 @@
     name="description"
     content="Dự án tái chế phế thải bê tông xây dựng thành vật liệu cải tạo đất chua, giá thể thoát nước và hạ tầng thấm nước cho nông nghiệp bền vững."
   />
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://betong-xanh-nong-nghiep.vercel.app/" />
+  <meta property="og:title" content="Mầm Đá — Bê tông tái chế cho nông nghiệp bền vững" />
+  <meta property="og:description" content="Biến phế thải bê tông sạch thành bột khoáng cải tạo đất chua, giá thể thoát nước và hạ tầng thấm nước nông nghiệp." />
+  <meta property="og:image" content="https://betong-xanh-nong-nghiep.vercel.app/assets/images/hero-about.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
@@ -43,9 +50,13 @@
       </button>
 
       <nav class="main-nav" id="main-navigation" aria-label="Điều hướng chính" data-nav-menu>
-        <a class="nav-link is-active" href="./index.html" aria-current="page">Giới thiệu</a>
-        <a class="nav-link" href="./san-pham.html">Sản phẩm</a>
-        <a class="nav-link" href="./dich-vu.html">Dịch vụ</a>
+        <a class="nav-link is-active" href="./index.html" aria-current="page" data-i18n="nav.about">Giới thiệu</a>
+        <a class="nav-link" href="./san-pham.html" data-i18n="nav.products">Sản phẩm</a>
+        <a class="nav-link" href="./dich-vu.html" data-i18n="nav.services">Dịch vụ</a>
+        <div class="lang-switch" role="group" aria-label="Chọn ngôn ngữ">
+          <button class="lang-btn is-active" type="button" data-set-lang="vi">VI</button>
+          <button class="lang-btn" type="button" data-set-lang="en">EN</button>
+        </div>
       </nav>
     </div>
   </header>
@@ -55,18 +66,18 @@
     <section class="hero">
       <div class="container hero-grid">
         <div>
-          <span class="eyebrow">Nông nghiệp tuần hoàn · Tái chế vật liệu xây dựng</span>
-          <h1 class="hero-title">
+          <span class="eyebrow" data-i18n="about.eyebrow">Nông nghiệp tuần hoàn · Tái chế vật liệu xây dựng</span>
+          <h1 class="hero-title" data-i18n="about.heroTitle">
             Ứng dụng phế thải bê tông vào cải tạo đất và hạ tầng nông nghiệp bền vững
           </h1>
-          <p class="hero-lead">
+          <p class="hero-lead" data-i18n="about.heroLead">
             Mầm Đá nghiên cứu, xử lý và chuyển hóa phế thải bê tông sạch từ công trình phá dỡ
             thành bột khoáng cân bằng độ pH cho đất chua, giá thể thoát nước và vật liệu lát nền
             thấm nước phục vụ canh tác nông nghiệp.
           </p>
           <div class="btn-group">
-            <a class="btn btn--primary" href="./san-pham.html">Xem danh mục sản phẩm</a>
-            <a class="btn btn--outline" href="./dich-vu.html">Tìm hiểu dịch vụ</a>
+            <a class="btn btn--primary" href="./san-pham.html" data-i18n="about.ctaProducts">Xem danh mục sản phẩm</a>
+            <a class="btn btn--outline" href="./dich-vu.html" data-i18n="about.ctaServices">Tìm hiểu dịch vụ</a>
           </div>
         </div>
 
@@ -321,6 +332,75 @@
                   </tr>
                 </tbody>
               </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Before / After Comparison Slider & Pilot Sites -->
+        <div class="grid-2" style="margin-top: 24px;">
+          <div class="card">
+            <h3 class="card-title" style="margin-bottom: 4px;" data-i18n="about.baTitle">So sánh trực quan Trước &amp; Sau cải tạo đất</h3>
+            <p class="pilot-note" style="margin-bottom: 14px;" data-i18n="about.baNote">
+              Kéo thanh trượt sang trái/phải để xem sự khác biệt về cấu trúc mặt đất và độ tơi xốp.
+            </p>
+            <div class="ba-slider" data-ba-slider style="--ba-pos: 50%;">
+              <img class="ba-img" src="./assets/images/after-soil.jpg" alt="Đất canh tác tơi xốp sau khi bón bột khoáng bê tông tái chế" />
+              <div class="ba-overlay">
+                <img class="ba-img" src="./assets/images/before-soil.jpg" alt="Đất chua nén chặt, nứt nẻ trước khi cải tạo" />
+              </div>
+              <span class="ba-badge ba-badge--left" data-i18n="about.baBefore">Trước cải tạo</span>
+              <span class="ba-badge ba-badge--right" data-i18n="about.baAfter">Sau 8 tuần</span>
+              <div class="ba-divider" aria-hidden="true">
+                <span class="ba-handle">↔</span>
+              </div>
+              <input
+                class="ba-range"
+                type="range"
+                min="5"
+                max="95"
+                value="50"
+                aria-label="Kéo để so sánh đất trước và sau cải tạo"
+                data-ba-range
+              />
+            </div>
+          </div>
+
+          <div class="card">
+            <h3 class="card-title" style="margin-bottom: 4px;" data-i18n="about.sitesTitle">Các mô hình thí điểm tiêu biểu</h3>
+            <p class="pilot-note" style="margin-bottom: 16px;" data-i18n="about.sitesNote">
+              Định hướng triển khai thử nghiệm đối chứng trên nhiều vùng thổ nhưỡng tại Việt Nam.
+            </p>
+            <div class="pilot-site-list">
+              <div class="pilot-site-item">
+                <div class="pilot-site-head">
+                  <strong>Đồng bằng sông Hồng</strong>
+                  <span class="tag">Rau màu nhà màng</span>
+                </div>
+                <p class="pilot-site-desc">
+                  Thử nghiệm kết hợp bột khoáng MD-CA01 và gạch thấm nước MD-PV03 trên luống rau cải,
+                  giảm đọng nước mặt luống mùa mưa.
+                </p>
+              </div>
+              <div class="pilot-site-item">
+                <div class="pilot-site-head">
+                  <strong>Đông Nam Bộ</strong>
+                  <span class="tag tag--earth">Đất xám bạc màu</span>
+                </div>
+                <p class="pilot-site-desc">
+                  Bón lót MD-CA01 kết hợp phân hữu cơ hoai mục cho vườn cây ăn quả, cải thiện pH đất
+                  từ ~4.9 lên ~6.0 ổn định.
+                </p>
+              </div>
+              <div class="pilot-site-item">
+                <div class="pilot-site-head">
+                  <strong>Đồng bằng sông Cửu Long</strong>
+                  <span class="tag">Đất phèn nhẹ</span>
+                </div>
+                <p class="pilot-site-desc">
+                  Ứng dụng cốt liệu xốp MD-DR02 làm tầng đệm thoát nước và bổ sung khoáng Canxi – Silic
+                  cho vườn ươm cây giống.
+                </p>
+              </div>
             </div>
           </div>
         </div>

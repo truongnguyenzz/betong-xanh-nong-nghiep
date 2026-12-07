@@ -48,7 +48,9 @@
     user:
       '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M5 20a7 7 0 0 1 14 0"/></svg>',
     send:
-      '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>'
+      '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>',
+    camera:
+      '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>'
   };
 
   function escapeHtml(str) {
@@ -70,7 +72,7 @@
     return safe;
   }
 
-  function createChatRow(sender, text, channel) {
+  function createChatRow(sender, text, channel, imagePreviewUrl) {
     var row = document.createElement("div");
     row.className = "chat-row " + (sender === "user" ? "chat-row--user" : "chat-row--bot");
 
@@ -91,7 +93,18 @@
 
     var bubble = document.createElement("div");
     bubble.className = "chat-bubble";
-    if (sender === "bot" && channel === "ai") {
+    if (sender === "user" && imagePreviewUrl) {
+      var imgEl = document.createElement("img");
+      imgEl.className = "chat-bubble-img";
+      imgEl.src = imagePreviewUrl;
+      imgEl.alt = "Ảnh đính kèm";
+      bubble.appendChild(imgEl);
+      if (text) {
+        var spanEl = document.createElement("span");
+        spanEl.textContent = text;
+        bubble.appendChild(spanEl);
+      }
+    } else if (sender === "bot" && channel === "ai") {
       bubble.innerHTML = formatBotHtml(text);
     } else {
       bubble.textContent = text;
@@ -177,8 +190,17 @@
           '<button class="chat-quick-chip" type="button" data-quick-ai="Bê tông tái chế bón vào đất có an toàn và có bị đông cứng không?">Có an toàn cho đất không?</button>' +
           '<button class="chat-quick-chip" type="button" data-quick-ai="Hướng dẫn tôi cách đăng ký nhận mẫu thử nghiệm">Cách đăng ký mẫu thử?</button>' +
         '</div>' +
+        '<div class="chat-preview-bar" data-ai-preview-bar>' +
+          '<div class="chat-preview-info">' +
+            '<img class="chat-preview-thumb" data-ai-preview-img alt="Xem trước ảnh" />' +
+            '<span class="chat-preview-label" data-ai-preview-name>Ảnh đã chọn</span>' +
+          '</div>' +
+          '<button class="chat-preview-remove" type="button" data-ai-preview-remove aria-label="Bỏ ảnh">×</button>' +
+        '</div>' +
         '<form class="chat-input-form" data-chat-form="ai">' +
-          '<input class="chat-input" type="text" placeholder="Đặt câu hỏi cho trợ lý AI..." autocomplete="off" required />' +
+          '<input type="file" accept="image/*" hidden data-ai-file-input />' +
+          '<button class="chat-attach-btn" type="button" data-ai-attach-btn title="Gửi ảnh đất hoặc giấy đo pH" aria-label="Gửi ảnh cho trợ lý AI">' + ICONS.camera + '</button>' +
+          '<input class="chat-input" type="text" placeholder="Đặt câu hỏi hoặc gửi ảnh đất..." autocomplete="off" />' +
           '<button class="chat-send-btn" type="submit" aria-label="Gửi câu hỏi">' + ICONS.send + '</button>' +
         '</form>' +
       '</div>' +
@@ -373,39 +395,125 @@
       }
     });
 
+    // Pending image state for AI Vision
+    var pendingAiImage = null;
+    var aiFileInput = wrapper.querySelector("[data-ai-file-input]");
+    var aiAttachBtn = wrapper.querySelector("[data-ai-attach-btn]");
+    var aiPreviewBar = wrapper.querySelector("[data-ai-preview-bar]");
+    var aiPreviewImg = wrapper.querySelector("[data-ai-preview-img]");
+    var aiPreviewName = wrapper.querySelector("[data-ai-preview-name]");
+    var aiPreviewRemove = wrapper.querySelector("[data-ai-preview-remove]");
+
+    function clearPendingImage() {
+      pendingAiImage = null;
+      if (aiFileInput) aiFileInput.value = "";
+      if (aiPreviewBar) aiPreviewBar.classList.remove("is-visible");
+    }
+
+    function compressImageFile(file, callback) {
+      var reader = new FileReader();
+      reader.onload = function (ev) {
+        var img = new Image();
+        img.onload = function () {
+          var maxDim = 960;
+          var w = img.width;
+          var h = img.height;
+          if (w > maxDim || h > maxDim) {
+            if (w >= h) {
+              h = Math.round((h * maxDim) / w);
+              w = maxDim;
+            } else {
+              w = Math.round((w * maxDim) / h);
+              h = maxDim;
+            }
+          }
+          var canvas = document.createElement("canvas");
+          canvas.width = w;
+          canvas.height = h;
+          var ctx = canvas.getContext("2d");
+          ctx.drawImage(img, 0, 0, w, h);
+          var dataUrl = canvas.toDataURL("image/jpeg", 0.8);
+          var base64 = dataUrl.split(",")[1];
+          callback({
+            mimeType: "image/jpeg",
+            base64: base64,
+            dataUrl: dataUrl,
+            name: file.name || "soil-photo.jpg"
+          });
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    if (aiAttachBtn && aiFileInput) {
+      aiAttachBtn.addEventListener("click", function () {
+        aiFileInput.click();
+      });
+      aiFileInput.addEventListener("change", function () {
+        var file = aiFileInput.files && aiFileInput.files[0];
+        if (!file) return;
+        compressImageFile(file, function (compressed) {
+          pendingAiImage = compressed;
+          if (aiPreviewImg) aiPreviewImg.src = compressed.dataUrl;
+          if (aiPreviewName) aiPreviewName.textContent = compressed.name;
+          if (aiPreviewBar) aiPreviewBar.classList.add("is-visible");
+        });
+      });
+    }
+
+    if (aiPreviewRemove) {
+      aiPreviewRemove.addEventListener("click", clearPendingImage);
+    }
+
     function sendAiQuestion(questionText) {
       var aiForm = wrapper.querySelector('[data-chat-form="ai"]');
       var input = aiForm ? aiForm.querySelector(".chat-input") : null;
       var sendBtn = aiForm ? aiForm.querySelector(".chat-send-btn") : null;
       var value = String(questionText || "").trim();
-      if (!value || aiPending) return;
+      var imageToSend = pendingAiImage;
+      if ((!value && !imageToSend) || aiPending) return;
 
       if (activeKey !== "ai") {
         togglePanel("ai");
       }
 
       aiPending = true;
+      clearPendingImage();
       if (input) {
         input.value = "";
         input.disabled = true;
       }
       if (sendBtn) sendBtn.disabled = true;
 
-      aiSpace.appendChild(createChatRow("user", value, "ai"));
+      var displayUserText = value || (imageToSend ? "Nhờ AI phân tích hình ảnh này giúp tôi" : "");
+      aiSpace.appendChild(
+        createChatRow("user", displayUserText, "ai", imageToSend ? imageToSend.dataUrl : null)
+      );
 
-      var typingRow = createChatRow("bot", "Đang trả lời...", "ai");
+      var typingRow = createChatRow("bot", "Đang phân tích...", "ai");
       var typingBubble = typingRow.querySelector(".chat-bubble");
       if (typingBubble) typingBubble.classList.add("chat-bubble--typing");
       aiSpace.appendChild(typingRow);
       aiSpace.scrollTop = aiSpace.scrollHeight;
 
+      var currentLang = (window.MamDaLang && window.MamDaLang.current) || "vi";
+      var reqBody = {
+        message: value,
+        history: aiHistory,
+        lang: currentLang
+      };
+      if (imageToSend) {
+        reqBody.image = {
+          mimeType: imageToSend.mimeType,
+          base64: imageToSend.base64
+        };
+      }
+
       fetch("/api/ai-chat", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          message: value,
-          history: aiHistory
-        })
+        body: JSON.stringify(reqBody)
       })
         .then(function (res) {
           return res.json().then(function (data) {
@@ -419,7 +527,10 @@
 
           if (result.ok && result.data && result.data.reply) {
             var replyText = result.data.reply;
-            aiHistory.push({ role: "user", text: value });
+            aiHistory.push({
+              role: "user",
+              text: imageToSend ? "[Đã gửi 1 hình ảnh] " + displayUserText : displayUserText
+            });
             aiHistory.push({ role: "model", text: replyText });
             if (aiHistory.length > 20) {
               aiHistory = aiHistory.slice(-20);
@@ -479,12 +590,13 @@
         var input = form.querySelector(".chat-input");
         var sendBtn = form.querySelector(".chat-send-btn");
         var value = input.value.trim();
-        if (!value) return;
 
         if (channel === "ai") {
+          if (!value && !pendingAiImage) return;
           sendAiQuestion(value);
           return;
         }
+        if (!value) return;
 
         // Message channel -> send to /api/contact
         var phoneInput = wrapper.querySelector("[data-message-phone]");
@@ -550,6 +662,8 @@
 
     var askAiBtn = root.querySelector("[data-ask-ai-calc]");
     var openZaloBtn = root.querySelector("[data-open-zalo-calc]");
+    var printCalcBtn = root.querySelector("[data-print-calc]");
+    var latestReport = {};
 
     // Định mức tham khảo (kg MD-CA01 trên 100 m²) theo độ pH
     var phRates = {
@@ -604,6 +718,15 @@
       }
 
       var areaDisplay = rawArea + " " + (unitEl.value === "ha" ? "ha" : "m²");
+      latestReport = {
+        area: areaDisplay,
+        ph: phVal,
+        crop: cropInfo.label,
+        mass: formatMass(kgNeeded),
+        bags: "~" + bags.toLocaleString("vi-VN") + " bao (25 kg)",
+        co2: "~" + formatMass(co2Kg),
+        tip: outTip.textContent
+      };
       latestSummary =
         "Tôi vừa dùng công cụ tính liều lượng: diện tích " +
         areaDisplay +
@@ -636,6 +759,41 @@
         if (window.MamDaChat && window.MamDaChat.openPanel) {
           window.MamDaChat.openPanel("zalo");
         }
+      });
+    }
+
+    if (printCalcBtn) {
+      printCalcBtn.addEventListener("click", function () {
+        var win = window.open("", "_blank", "width=820,height=900");
+        if (!win) return;
+        var today = new Date().toLocaleDateString("vi-VN");
+        win.document.write(
+          '<!DOCTYPE html><html lang="vi"><head><meta charset="UTF-8"><title>Phiếu ước tính cải tạo đất — Mầm Đá</title>' +
+          '<style>body{font-family:"Be Vietnam Pro",Segoe UI,sans-serif;color:#242823;padding:36px;max-width:740px;margin:0 auto;line-height:1.6;}' +
+          '.head{display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #3B6846;padding-bottom:14px;margin-bottom:24px;}' +
+          '.brand{font-size:20px;font-weight:700;color:#2B4E34;}.sub{font-size:12px;color:#7A5B43;}' +
+          'h1{font-size:20px;margin:0 0 14px;}table{width:100%;border-collapse:collapse;margin:16px 0;}' +
+          'th,td{border:1px solid #D7D6CF;padding:10px 12px;text-align:left;font-size:14px;}th{background:#F6F5F2;}' +
+          '.tip{background:#F3EDE6;border-left:4px solid #7A5B43;padding:12px 14px;margin:16px 0;font-size:14px;}' +
+          '.foot{display:flex;justify-content:space-between;align-items:center;margin-top:28px;padding-top:16px;border-top:1px solid #D7D6CF;}' +
+          '.qr{width:96px;height:96px;border:1px solid #D7D6CF;padding:4px;}@media print{button{display:none;}}</style></head><body>' +
+          '<div class="head"><div><div class="brand">Mầm Đá</div><div class="sub">Bê tông tái chế cho nông nghiệp bền vững</div></div>' +
+          '<div style="font-size:12px;color:#646761;">Ngày lập: ' + today + '</div></div>' +
+          '<h1>PHIẾU ƯỚC TÍNH LIỀU LƯỢNG CẢI TẠO ĐẤT (MD-CA01)</h1>' +
+          '<table><tbody>' +
+          '<tr><th>Diện tích canh tác</th><td>' + escapeHtml(latestReport.area) + '</td></tr>' +
+          '<tr><th>Độ pH hiện tại</th><td>pH ~' + escapeHtml(latestReport.ph) + '</td></tr>' +
+          '<tr><th>Nhóm cây trồng</th><td>' + escapeHtml(latestReport.crop) + '</td></tr>' +
+          '<tr><th>Lượng bột khoáng MD-CA01 khuyến nghị</th><td><strong>' + escapeHtml(latestReport.mass) + '</strong> (' + escapeHtml(latestReport.bags) + ')</td></tr>' +
+          '<tr><th>Phế thải bê tông được tái chế</th><td>' + escapeHtml(latestReport.mass) + '</td></tr>' +
+          '<tr><th>Ước tính CO₂ giảm phát thải / khoáng hóa</th><td>' + escapeHtml(latestReport.co2) + '</td></tr>' +
+          '</tbody></table>' +
+          '<div class="tip"><strong>Khuyến nghị kỹ thuật:</strong> ' + escapeHtml(latestReport.tip) + '</div>' +
+          '<div class="foot"><div style="font-size:13px;"><strong>Liên hệ tư vấn &amp; nhận mẫu thử:</strong><br/>Zalo / ĐT: 0374 357 997<br/>Website: betong-xanh-nong-nghiep.vercel.app</div>' +
+          '<img class="qr" src="' + window.location.origin + '/assets/images/zalo-qr.jpg" alt="QR Zalo" /></div>' +
+          '<script>window.onload=function(){window.print();};</script></body></html>'
+        );
+        win.document.close();
       });
     }
 
@@ -745,7 +903,101 @@
     });
   }
 
+  // =========================================================================
+  // Before / After Comparison Slider (index.html)
+  // =========================================================================
+  function initBeforeAfterSlider() {
+    var sliders = document.querySelectorAll("[data-ba-slider]");
+    sliders.forEach(function (slider) {
+      var range = slider.querySelector("[data-ba-range]");
+      if (!range) return;
+      function updatePos() {
+        slider.style.setProperty("--ba-pos", range.value + "%");
+      }
+      range.addEventListener("input", updatePos);
+      updatePos();
+    });
+  }
+
+  // =========================================================================
+  // Bilingual VI | EN Switcher (persisted across all 3 pages)
+  // =========================================================================
+  function initLanguageSwitcher() {
+    var LANG_KEY = "mamda_lang_v1";
+    var dict = {
+      en: {
+        "nav.about": "About",
+        "nav.products": "Products",
+        "nav.services": "Services",
+        "about.eyebrow": "Circular Agriculture · Recycled Construction Materials",
+        "about.heroTitle": "Transforming clean concrete waste into sustainable soil amendments and farm infrastructure",
+        "about.heroLead": "Mầm Đá processes clean demolition concrete into calcium-rich mineral powder for acidic soil remediation, porous drainage aggregates, and permeable farm walkways.",
+        "about.ctaProducts": "Explore products",
+        "about.ctaServices": "View services",
+        "about.baTitle": "Visual Before & After Soil Comparison",
+        "about.baNote": "Drag the slider left or right to compare compacted acidic soil against loose mineral-amended soil.",
+        "about.baBefore": "Before",
+        "about.baAfter": "After 8 weeks",
+        "about.sitesTitle": "Featured Pilot Models",
+        "about.sitesNote": "Controlled field trial directions across Vietnam's key agricultural regions.",
+        "products.eyebrow": "Product Catalog",
+        "products.title": "Agricultural materials from recycled concrete",
+        "products.desc": "Crushed, screened, and pH-controlled materials tailored for soil remediation, root-zone drainage, and permeable farm infrastructure.",
+        "calc.askAi": "Ask AI about this result",
+        "calc.zalo": "Consult via Zalo",
+        "calc.printPdf": "Export report (PDF)",
+        "services.eyebrow": "Field Services",
+        "services.title": "End-to-end support from concrete collection to farm application",
+        "services.desc": "Beyond packaged materials, we provide soil testing, clean demolition concrete intake, and permeable pathway installation."
+      }
+    };
+
+    var originals = {};
+    document.querySelectorAll("[data-i18n]").forEach(function (el) {
+      originals[el.getAttribute("data-i18n")] = el.textContent;
+    });
+
+    var buttons = document.querySelectorAll("[data-set-lang]");
+
+    function applyLang(lang) {
+      var safeLang = lang === "en" ? "en" : "vi";
+      window.MamDaLang = { current: safeLang };
+      document.documentElement.lang = safeLang;
+
+      try {
+        window.localStorage.setItem(LANG_KEY, safeLang);
+      } catch (e) {}
+
+      buttons.forEach(function (btn) {
+        btn.classList.toggle("is-active", btn.getAttribute("data-set-lang") === safeLang);
+      });
+
+      document.querySelectorAll("[data-i18n]").forEach(function (el) {
+        var key = el.getAttribute("data-i18n");
+        if (safeLang === "en" && dict.en[key]) {
+          el.textContent = dict.en[key];
+        } else if (originals[key]) {
+          el.textContent = originals[key];
+        }
+      });
+    }
+
+    buttons.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        applyLang(btn.getAttribute("data-set-lang"));
+      });
+    });
+
+    var saved = "vi";
+    try {
+      saved = window.localStorage.getItem(LANG_KEY) || "vi";
+    } catch (e) {}
+    applyLang(saved);
+  }
+
   initFloatingChatWidgets();
   initSoilCalculator();
   initIntakeForm();
+  initBeforeAfterSlider();
+  initLanguageSwitcher();
 })();

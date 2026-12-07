@@ -8,6 +8,13 @@
     name="description"
     content="Dịch vụ thu gom phế thải bê tông sạch, kiểm tra mẫu đất, tư vấn phối trộn và thi công hạ tầng thấm nước nông nghiệp."
   />
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://betong-xanh-nong-nghiep.vercel.app/dich-vu" />
+  <meta property="og:title" content="Dịch vụ — Mầm Đá | Thu gom bê tông sạch & Tư vấn cải tạo đất" />
+  <meta property="og:description" content="Thu gom phế thải bê tông sạch, đo pH mẫu đất, thi công lối đi thấm nước và đăng ký nhận mẫu thử nghiệm nông nghiệp." />
+  <meta property="og:image" content="https://betong-xanh-nong-nghiep.vercel.app/assets/images/services-field.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
@@ -43,9 +50,13 @@
       </button>
 
       <nav class="main-nav" id="main-navigation" aria-label="Điều hướng chính" data-nav-menu>
-        <a class="nav-link" href="./index.html">Giới thiệu</a>
-        <a class="nav-link" href="./san-pham.html">Sản phẩm</a>
-        <a class="nav-link is-active" href="./dich-vu.html" aria-current="page">Dịch vụ</a>
+        <a class="nav-link" href="./index.html" data-i18n="nav.about">Giới thiệu</a>
+        <a class="nav-link" href="./san-pham.html" data-i18n="nav.products">Sản phẩm</a>
+        <a class="nav-link is-active" href="./dich-vu.html" aria-current="page" data-i18n="nav.services">Dịch vụ</a>
+        <div class="lang-switch" role="group" aria-label="Chọn ngôn ngữ">
+          <button class="lang-btn is-active" type="button" data-set-lang="vi">VI</button>
+          <button class="lang-btn" type="button" data-set-lang="en">EN</button>
+        </div>
       </nav>
     </div>
   </header>
@@ -55,9 +66,9 @@
     <section class="page-header">
       <div class="container page-header-grid">
         <div>
-          <span class="eyebrow">Dịch vụ triển khai</span>
-          <h1 class="page-title">Đồng hành từ khâu thu gom vật liệu đến ứng dụng tại vườn</h1>
-          <p class="section-desc">
+          <span class="eyebrow" data-i18n="services.eyebrow">Dịch vụ triển khai</span>
+          <h1 class="page-title" data-i18n="services.title">Đồng hành từ khâu thu gom vật liệu đến ứng dụng tại vườn</h1>
+          <p class="section-desc" data-i18n="services.desc">
             Ngoài cung cấp vật liệu đóng sẵn, chúng tôi hỗ trợ đánh giá chất lượng đất, tiếp nhận
             nguồn bê tông sạch tại công trình và thi công hạ tầng thoát nước phù hợp điều kiện thực
             tế của từng nông trại.

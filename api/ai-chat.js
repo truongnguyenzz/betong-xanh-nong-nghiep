@@ -118,15 +118,27 @@ function getCurrentVietnamTimeText() {
   return timeStr + ", " + dateStr + " (Giờ Việt Nam, UTC+7)";
 }
 
-async function callGemini(apiKey, model, contents) {
+async function callGemini(apiKey, model, contents, lang) {
   const url =
     "https://generativelanguage.googleapis.com/v1beta/models/" +
     encodeURIComponent(model) +
     ":generateContent?key=" +
     encodeURIComponent(apiKey);
 
+  const langRule =
+    lang === "en"
+      ? "\n\nLANGUAGE:\n- The user is currently browsing in ENGLISH mode. Reply in natural, friendly, clear English (keep product codes MD-CA01, MD-DR02, MD-PV03, MD-ED04 and brand name Mầm Đá intact, use helpful emojis and **bold** keywords, no raw markdown headings or backticks)."
+      : "\n\nNGÔN NGỮ:\n- Trả lời bằng tiếng Việt tự nhiên, chân thành.";
+
+  const visionRule =
+    "\n\nPHÂN TÍCH HÌNH ẢNH (NẾU NGƯỜI DÙNG GỬI ẢNH):\n" +
+    "- Nếu ảnh chụp đất trồng (nứt nẻ, nén chặt, ngập úng, có rêu phèn) hoặc ảnh giấy quỳ/máy đo pH: hãy mô tả ngắn gọn dấu hiệu quan sát được, nêu rõ chỉ số ước lượng (nếu có) và gợi ý sản phẩm phù hợp (MD-CA01 cho đất chua/cần khoáng, MD-DR02 cho đất bí úng nước, MD-PV03/MD-ED04 cho lối đi & bó luống).\n" +
+    "- Luôn nhắc nhẹ người dùng rằng nhận định qua ảnh mang tính tham khảo nhanh, nên đo pH thực tế hoặc đăng ký lấy mẫu đất tại mục Dịch vụ để có liều lượng chuẩn xác nhất.";
+
   const dynamicInstruction =
     SYSTEM_INSTRUCTION +
+    langRule +
+    visionRule +
     "\n\nTHỜI GIAN THỰC TẾ HIỆN TẠI:\n" +
     "- Bây giờ là: " +
     getCurrentVietnamTimeText() +
@@ -143,7 +155,7 @@ async function callGemini(apiKey, model, contents) {
       contents: contents,
       generationConfig: {
         temperature: 0.65,
-        maxOutputTokens: 700
+        maxOutputTokens: 800
       }
     })
   });
@@ -206,9 +218,21 @@ module.exports = async function handler(req, res) {
   const body = req.body && typeof req.body === "object" ? req.body : {};
   const userMessage = typeof body.message === "string" ? body.message.trim() : "";
   const rawHistory = Array.isArray(body.history) ? body.history : [];
+  const lang = body.lang === "en" ? "en" : "vi";
 
-  if (!userMessage) {
-    res.status(400).json({ error: "Nội dung tin nhắn không được để trống." });
+  // Kiểm tra ảnh đính kèm (nếu có)
+  const ALLOWED_MIMES = ["image/jpeg", "image/png", "image/webp"];
+  let validImage = null;
+  if (body.image && typeof body.image === "object") {
+    const mime = typeof body.image.mimeType === "string" ? body.image.mimeType.trim() : "";
+    const b64 = typeof body.image.base64 === "string" ? body.image.base64.trim() : "";
+    if (ALLOWED_MIMES.includes(mime) && b64.length > 0 && b64.length <= 4000000) {
+      validImage = { mimeType: mime, base64: b64 };
+    }
+  }
+
+  if (!userMessage && !validImage) {
+    res.status(400).json({ error: "Nội dung tin nhắn hoặc hình ảnh không được để trống." });
     return;
   }
 
@@ -230,9 +254,26 @@ module.exports = async function handler(req, res) {
       };
     });
 
+  const userParts = [];
+  if (validImage) {
+    userParts.push({
+      inlineData: {
+        mimeType: validImage.mimeType,
+        data: validImage.base64
+      }
+    });
+  }
+  userParts.push({
+    text:
+      userMessage ||
+      (lang === "en"
+        ? "Please analyze this photo and recommend suitable Mầm Đá materials for this soil or farm area."
+        : "Hãy phân tích hình ảnh này và gợi ý giải pháp hoặc vật liệu Mầm Đá phù hợp giúp tôi.")
+  });
+
   contents.push({
     role: "user",
-    parts: [{ text: userMessage }]
+    parts: userParts
   });
 
   // Chọn điểm bắt đầu luân phiên (round-robin) và tự động dự phòng sang key còn lại nếu gặp lỗi quota/limit
@@ -243,7 +284,7 @@ module.exports = async function handler(req, res) {
   for (let offset = 0; offset < keys.length; offset++) {
     const keyEntry = keys[(startIndex + offset) % keys.length];
     try {
-      const reply = await callGemini(keyEntry.value, DEFAULT_MODEL, contents);
+      const reply = await callGemini(keyEntry.value, DEFAULT_MODEL, contents, lang);
       res.status(200).json({
         reply: reply,
         model: DEFAULT_MODEL

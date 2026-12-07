@@ -1048,6 +1048,233 @@ p {
   }
 }
 
+/* Language Switcher (VI | EN) */
+.lang-switch {
+  display: inline-flex;
+  align-items: center;
+  margin-left: 10px;
+  padding: 2px;
+  background-color: var(--bg-soft);
+  border: 1px solid var(--gray-border);
+  border-radius: var(--radius-sm);
+}
+
+.lang-btn {
+  padding: 4px 8px;
+  font-family: inherit;
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--gray-muted);
+  background: transparent;
+  border: none;
+  border-radius: 3px;
+  cursor: pointer;
+}
+
+.lang-btn.is-active {
+  background-color: var(--green);
+  color: var(--white);
+}
+
+/* Before / After Comparison Slider */
+.ba-slider {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  border: 1px solid var(--gray-border);
+  background-color: var(--gray-light);
+  user-select: none;
+}
+
+.ba-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+
+.ba-overlay {
+  position: absolute;
+  inset: 0;
+  clip-path: inset(0 calc(100% - var(--ba-pos, 50%)) 0 0);
+  pointer-events: none;
+}
+
+.ba-divider {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--ba-pos, 50%);
+  width: 2px;
+  background-color: var(--white);
+  transform: translateX(-1px);
+  pointer-events: none;
+}
+
+.ba-handle {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background-color: var(--white);
+  color: var(--ink);
+  border: 1px solid var(--gray-border);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.85rem;
+  font-weight: 700;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.16);
+}
+
+.ba-badge {
+  position: absolute;
+  top: 10px;
+  padding: 4px 9px;
+  font-size: 0.74rem;
+  font-weight: 600;
+  border-radius: var(--radius-sm);
+  background-color: rgba(36, 40, 35, 0.72);
+  color: var(--white);
+  pointer-events: none;
+}
+
+.ba-badge--left {
+  left: 10px;
+}
+
+.ba-badge--right {
+  right: 10px;
+  background-color: rgba(59, 104, 70, 0.88);
+}
+
+.ba-range {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: ew-resize;
+}
+
+/* Pilot Sites List */
+.pilot-site-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.pilot-site-item {
+  padding: 12px 14px;
+  background-color: var(--bg-soft);
+  border: 1px solid var(--gray-border);
+  border-radius: var(--radius-sm);
+}
+
+.pilot-site-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 6px;
+  font-size: 0.92rem;
+}
+
+.pilot-site-desc {
+  font-size: 0.85rem;
+  color: var(--gray-muted);
+  line-height: 1.55;
+}
+
+/* AI Image Upload & Preview */
+.chat-attach-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid var(--gray-border);
+  background-color: var(--bg-soft);
+  color: var(--earth-dark);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.chat-attach-btn:hover {
+  background-color: var(--earth-tint);
+  border-color: var(--earth);
+}
+
+.chat-preview-bar {
+  display: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 12px;
+  background-color: var(--earth-tint);
+  border-top: 1px solid var(--gray-border);
+}
+
+.chat-preview-bar.is-visible {
+  display: flex;
+}
+
+.chat-preview-info {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.chat-preview-thumb {
+  width: 38px;
+  height: 38px;
+  border-radius: 6px;
+  object-fit: cover;
+  border: 1px solid var(--gray-border);
+}
+
+.chat-preview-label {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--earth-dark);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.chat-preview-remove {
+  border: none;
+  background: rgba(92, 67, 48, 0.14);
+  color: var(--earth-dark);
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  font-size: 0.95rem;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.chat-bubble-img {
+  display: block;
+  width: 100%;
+  max-width: 200px;
+  max-height: 150px;
+  object-fit: cover;
+  border-radius: 8px;
+  margin-bottom: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+}
+
 /* ==========================================================================
    Footer
    ========================================================================== */
