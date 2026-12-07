@@ -229,8 +229,98 @@
       </div>
     </section>
 
+    <!-- Soil Amendment & Green Impact Calculator -->
+    <section class="section section--soft" id="tinh-lieu-luong">
+      <div class="container">
+        <span class="eyebrow">Công cụ ước tính nhanh</span>
+        <h2 class="section-title">Tính liều lượng cải tạo đất &amp; tác động xanh</h2>
+        <p class="section-desc">
+          Nhập diện tích, độ pH hiện tại và nhóm cây trồng để ước tính nhanh lượng bột khoáng
+          MD-CA01 cần dùng cùng lượng phế thải bê tông được tái chế.
+        </p>
+
+        <div class="calc-card" data-soil-calculator>
+          <div class="calc-inputs">
+            <div class="form-field">
+              <label class="form-label" for="calc-area">Diện tích canh tác</label>
+              <div class="input-combo">
+                <input
+                  class="form-control"
+                  id="calc-area"
+                  type="number"
+                  min="1"
+                  step="any"
+                  value="1000"
+                  data-calc-area
+                />
+                <select class="form-control form-control--unit" id="calc-unit" data-calc-unit aria-label="Đơn vị diện tích">
+                  <option value="m2" selected>m²</option>
+                  <option value="ha">hecta (ha)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-field">
+              <label class="form-label" for="calc-ph">Độ pH hiện tại của đất</label>
+              <select class="form-control" id="calc-ph" data-calc-ph>
+                <option value="4.5">pH ~4.5 (Đất rất chua / phèn nặng)</option>
+                <option value="5.0" selected>pH ~5.0 (Đất chua trung bình)</option>
+                <option value="5.5">pH ~5.5 (Đất hơi chua)</option>
+                <option value="6.0">pH ~6.0 (Bổ sung khoáng duy trì)</option>
+              </select>
+            </div>
+
+            <div class="form-field">
+              <label class="form-label" for="calc-crop">Nhóm cây trồng chính</label>
+              <select class="form-control" id="calc-crop" data-calc-crop>
+                <option value="rau-mau" selected>Rau màu &amp; hoa màu</option>
+                <option value="cay-an-qua">Cây ăn quả lâu năm</option>
+                <option value="lua-cong-nghiep">Lúa / Cây công nghiệp</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="calc-results">
+            <div class="calc-result-grid">
+              <div class="calc-stat calc-stat--primary">
+                <div class="calc-stat-label">Lượng MD-CA01 đề xuất</div>
+                <div class="calc-stat-value" data-out-kg>120 kg</div>
+                <div class="calc-stat-sub" data-out-bags>Tương đương ~5 bao (25 kg)</div>
+              </div>
+
+              <div class="calc-stat">
+                <div class="calc-stat-label">Phế thải bê tông tái chế</div>
+                <div class="calc-stat-value" data-out-waste>120 kg</div>
+                <div class="calc-stat-sub">Giảm tải trực tiếp cho bãi chôn lấp</div>
+              </div>
+
+              <div class="calc-stat">
+                <div class="calc-stat-label">CO₂ giảm phát thải ước tính</div>
+                <div class="calc-stat-value" data-out-co2>~22 kg</div>
+                <div class="calc-stat-sub">Khoáng hóa carbon &amp; thay thế vôi nung</div>
+              </div>
+            </div>
+
+            <p class="calc-tip" data-out-tip>
+              Khuyến nghị rải đều khi làm đất trước xuống giống 7–10 ngày, kết hợp phân hữu cơ hoai
+              mục để tăng độ tơi xốp.
+            </p>
+
+            <div class="calc-actions">
+              <button class="btn btn--primary" type="button" data-ask-ai-calc>
+                Hỏi Trợ lý AI về kết quả này
+              </button>
+              <button class="btn btn--outline" type="button" data-open-zalo-calc>
+                Gửi qua Zalo tư vấn
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- Quality Standards Table -->
-    <section class="section section--soft">
+    <section class="section">
       <div class="container">
         <span class="eyebrow">Kiểm soát chất lượng</span>
         <h2 class="section-title">Tiêu chuẩn đầu ra áp dụng cho vật liệu nông nghiệp</h2>

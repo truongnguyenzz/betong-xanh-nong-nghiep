@@ -189,6 +189,218 @@
       </div>
     </section>
 
+    <!-- Pilot Experiment & Comparison -->
+    <section class="section" id="thuc-nghiem">
+      <div class="container">
+        <span class="eyebrow">Thực nghiệm &amp; Đối chứng</span>
+        <h2 class="section-title">Số liệu mô hình thí điểm và so sánh thực tế</h2>
+        <p class="section-desc">
+          Dữ liệu tham khảo từ ô thí điểm đất chua canh tác rau màu trong 8 tuần (so sánh giữa đất
+          đối chứng và đất bón lót bột khoáng bê tông tái chế MD-CA01).
+        </p>
+
+        <div class="grid-2 pilot-grid">
+          <!-- Flat SVG pH Chart -->
+          <div class="card">
+            <div class="pilot-card-head">
+              <h3 class="card-title" style="margin-bottom: 4px;">Diễn biến độ pH đất (Tuần 0 → Tuần 8)</h3>
+              <p class="pilot-note">Mục tiêu đất canh tác lý tưởng: pH 6.0 – 6.5</p>
+            </div>
+
+            <div class="chart-box">
+              <svg viewBox="0 0 420 205" class="flat-chart" role="img" aria-label="Biểu đồ so sánh độ pH đất đối chứng và đất bón bột khoáng MD-CA01 trong 8 tuần">
+                <!-- Grid lines -->
+                <line x1="42" y1="24" x2="396" y2="24" stroke="#E5E4DE" stroke-width="1" />
+                <line x1="42" y1="64" x2="396" y2="64" stroke="#E5E4DE" stroke-width="1" />
+                <line x1="42" y1="104" x2="396" y2="104" stroke="#E5E4DE" stroke-width="1" />
+                <line x1="42" y1="144" x2="396" y2="144" stroke="#E5E4DE" stroke-width="1" />
+                <line x1="42" y1="172" x2="396" y2="172" stroke="#D7D6CF" stroke-width="1" />
+
+                <!-- Y-axis labels -->
+                <text x="34" y="28" text-anchor="end" font-size="11" fill="#646761">6.5</text>
+                <text x="34" y="68" text-anchor="end" font-size="11" fill="#646761">6.0</text>
+                <text x="34" y="108" text-anchor="end" font-size="11" fill="#646761">5.5</text>
+                <text x="34" y="148" text-anchor="end" font-size="11" fill="#646761">5.0</text>
+                <text x="34" y="176" text-anchor="end" font-size="11" fill="#646761">4.5</text>
+
+                <!-- X-axis labels -->
+                <text x="58" y="192" text-anchor="middle" font-size="11" fill="#646761">Tuần 0</text>
+                <text x="142" y="192" text-anchor="middle" font-size="11" fill="#646761">Tuần 2</text>
+                <text x="226" y="192" text-anchor="middle" font-size="11" fill="#646761">Tuần 4</text>
+                <text x="310" y="192" text-anchor="middle" font-size="11" fill="#646761">Tuần 6</text>
+                <text x="386" y="192" text-anchor="middle" font-size="11" fill="#646761">Tuần 8</text>
+
+                <!-- Control soil line (dashed earth-gray) -->
+                <polyline
+                  fill="none"
+                  stroke="#9C9D96"
+                  stroke-width="2"
+                  stroke-dasharray="5 4"
+                  points="58,144 142,140 226,142 310,144 386,140"
+                />
+                <circle cx="58" cy="144" r="3.5" fill="#9C9D96" />
+                <circle cx="142" cy="140" r="3.5" fill="#9C9D96" />
+                <circle cx="226" cy="142" r="3.5" fill="#9C9D96" />
+                <circle cx="310" cy="144" r="3.5" fill="#9C9D96" />
+                <circle cx="386" cy="140" r="3.5" fill="#9C9D96" />
+
+                <!-- MD-CA01 treated soil line (leaf green) -->
+                <polyline
+                  fill="none"
+                  stroke="#3B6846"
+                  stroke-width="2.5"
+                  points="58,144 142,108 226,76 310,60 386,56"
+                />
+                <circle cx="58" cy="144" r="4" fill="#3B6846" />
+                <circle cx="142" cy="108" r="4" fill="#3B6846" />
+                <circle cx="226" cy="76" r="4" fill="#3B6846" />
+                <circle cx="310" cy="60" r="4" fill="#3B6846" />
+                <circle cx="386" cy="56" r="4.5" fill="#3B6846" />
+                <text x="382" y="45" text-anchor="end" font-size="11" font-weight="700" fill="#2B4E34">pH 6.1</text>
+              </svg>
+            </div>
+
+            <div class="chart-legend">
+              <span class="legend-item"><span class="legend-dot legend-dot--green"></span>Đất bón bột khoáng MD-CA01</span>
+              <span class="legend-item"><span class="legend-dot legend-dot--gray"></span>Đất đối chứng (không bón)</span>
+            </div>
+
+            <div class="pilot-metrics">
+              <div class="pilot-metric">
+                <div class="pilot-metric-val">+1.1 pH</div>
+                <div class="pilot-metric-lbl">Cải thiện độ chua</div>
+              </div>
+              <div class="pilot-metric">
+                <div class="pilot-metric-val">~35%</div>
+                <div class="pilot-metric-lbl">Thoát nước nhanh hơn</div>
+              </div>
+              <div class="pilot-metric">
+                <div class="pilot-metric-val">CO₂</div>
+                <div class="pilot-metric-lbl">Khoáng hóa tự nhiên</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Comparison Table -->
+          <div class="card">
+            <h3 class="card-title" style="margin-bottom: 6px;">So sánh với vôi nông nghiệp truyền thống</h3>
+            <p class="pilot-note" style="margin-bottom: 18px;">
+              Bột khoáng bê tông tái chế không thay thế hoàn toàn mọi loại vôi, nhưng mang lại lợi
+              thế kép về khoáng chất và kinh tế tuần hoàn.
+            </p>
+
+            <div class="table-wrap" style="margin-top: 0;">
+              <table class="data-table data-table--compact">
+                <thead>
+                  <tr>
+                    <th>Tiêu chí</th>
+                    <th>Bột khoáng Mầm Đá</th>
+                    <th>Vôi nông nghiệp</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Nguồn nguyên liệu</td>
+                    <td><strong>Tái chế 100%</strong> từ bê tông sạch</td>
+                    <td>Khai thác đá vôi mới &amp; nung nhiệt</td>
+                  </tr>
+                  <tr>
+                    <td>Nâng pH đất chua</td>
+                    <td>Êm dịu, ổn định dần, ít gây sốc rễ</td>
+                    <td>Tác dụng nhanh, dễ dư kiềm nếu bón quá tay</td>
+                  </tr>
+                  <tr>
+                    <td>Khoáng bổ sung</td>
+                    <td>Giàu <strong>Canxi + Silic</strong> giúp cứng cây</td>
+                    <td>Chủ yếu Canxi (Ca)</td>
+                  </tr>
+                  <tr>
+                    <td>Tác động khí hậu</td>
+                    <td>Giảm chôn lấp &amp; hấp thụ ngược CO₂</td>
+                    <td>Phát thải CO₂ trong quá trình nung vôi</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Scientific FAQ -->
+    <section class="section section--soft" id="hoi-dap">
+      <div class="container">
+        <span class="eyebrow">Giải đáp khoa học</span>
+        <h2 class="section-title">Những câu hỏi thường gặp về bê tông tái chế trong đất</h2>
+        <p class="section-desc">
+          Giải đáp thẳng thắn các băn khoăn phổ biến nhất của nông dân, hợp tác xã và đối tác khi
+          tiếp cận giải pháp vật liệu tái chế.
+        </p>
+
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary class="faq-question">
+              Phế thải bê tông có chứa kim loại nặng hay hóa chất độc hại cho cây trồng không?
+            </summary>
+            <div class="faq-answer">
+              Mầm Đá chỉ tuyển chọn bê tông kết cấu sạch từ công trình dân dụng và hạ tầng (không
+              thu gom bê tông từ nhà máy hóa chất hoặc vật liệu có sơn phủ độc hại). Mọi lô sản
+              phẩm đều được tách từ tính loại bỏ sắt thép và kiểm tra ngưỡng kim loại nặng (Pb, Cd,
+              As, Hg) dưới tiêu chuẩn QCVN cho đất nông nghiệp trước khi xuất xưởng.
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary class="faq-question">
+              Bón bột bê tông vào đất có làm đất bị đông cứng như xi măng không?
+            </summary>
+            <div class="faq-answer">
+              Không. Xi măng trong bê tông cũ đã trải qua quá trình thủy hóa hoàn toàn từ lúc xây
+              dựng công trình nên không còn tính kết dính như xi măng tươi. Khi nghiền mịn và trộn
+              cùng đất canh tác (đặc biệt khi kết hợp phân hữu cơ), các hạt khoáng còn giúp phá vỡ
+              đất sét nén chặt và tăng độ tơi xốp.
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary class="faq-question">
+              Tại sao bê tông nghiền lại góp phần giảm phát thải khí CO₂?
+            </summary>
+            <div class="faq-answer">
+              Trong môi trường đất ẩm, các hợp chất giàu Canxi (như Ca(OH)₂ và C-S-H) trong hạt bê
+              tông nghiền mịn phản ứng tự nhiên với CO₂ hòa tan để tạo thành khoáng Canxi Cacbonat
+              (CaCO₃) bền vững — gọi là quá trình cacbonat hóa (khoáng hóa carbon). Đồng thời, việc
+              tái sử dụng giúp giảm nhu cầu nung vôi mới.
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary class="faq-question">
+              Sau khi bón bột khoáng cải tạo đất, bao lâu thì có thể xuống giống?
+            </summary>
+            <div class="faq-answer">
+              Khuyến nghị rải đều bột khoáng MD-CA01 khi làm đất, xới nhẹ và tưới ẩm trước khi gieo
+              trồng khoảng 7–10 ngày để độ pH ổn định đều trong tầng đất mặt. Với cốt liệu thoát
+              nước MD-DR02 (đã rửa ổn định kiềm), bạn có thể sử dụng ngay để lót đáy chậu hoặc trộn
+              giá thể.
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary class="faq-question">
+              Làm sao biết mảnh vườn của tôi cần bón bao nhiêu là vừa đủ?
+            </summary>
+            <div class="faq-answer">
+              Bạn có thể sử dụng ngay <strong>Công cụ tính liều lượng</strong> tại trang
+              <a class="inline-link" href="./san-pham.html#tinh-lieu-luong">Sản phẩm</a> hoặc đăng
+              ký dịch vụ đo mẫu đất tại trang <a class="inline-link" href="./dich-vu.html#dang-ky">Dịch vụ</a>
+              để nhận định mức chính xác theo độ pH thực tế của vườn.
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
     <!-- Core Values -->
     <section class="section">
       <div class="container">

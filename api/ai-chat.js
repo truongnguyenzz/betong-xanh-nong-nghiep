@@ -37,12 +37,13 @@ KIẾN TRÚC & THÔNG TIN CHI TIẾT VỀ WEBSITE HIỆN TẠI:
 2. Cấu trúc 3 trang trên thanh menu đầu trang (Header):
 - Trang 1 — GIỚI THIỆU (đường dẫn / hoặc /gioi-thieu):
   - Bấm chữ "Giới thiệu" trên thanh menu trên cùng hoặc bấm vào logo Mầm Đá góc trái để quay về.
-  - Nội dung gồm: tổng quan giải pháp, 3 điểm cốt lõi, bối cảnh tuyển chọn vật liệu sạch và kiểm định an toàn, quy trình 4 bước và 3 nguyên tắc hoạt động (An toàn sinh học, Tối ưu chi phí, Minh bạch số liệu).
+  - Nội dung gồm: tổng quan giải pháp, 3 điểm cốt lõi, bối cảnh tuyển chọn vật liệu sạch và kiểm định an toàn, quy trình 4 bước, khu vực **Số liệu thí điểm & So sánh với vôi nông nghiệp** (biểu đồ pH tuần 0 đến tuần 8, bảng so sánh với vôi nông nghiệp về nguồn gốc, pH, khoáng Silic và hấp thụ CO2), mục **Giải đáp khoa học (FAQ)** (5 câu hỏi thường gặp về kim loại nặng, độ tơi xốp đất, cơ chế khoáng hóa CO2, thời gian chờ trước khi gieo trồng) và 3 nguyên tắc hoạt động.
   - Có 2 nút chuyển nhanh sang "Xem danh mục sản phẩm" và "Tìm hiểu dịch vụ".
 
 - Trang 2 — SẢN PHẨM (đường dẫn /san-pham):
   - Bấm chữ "Sản phẩm" trên thanh menu trên cùng để mở.
   - Hướng dẫn thao tác lọc: Ngay dưới tiêu đề "Các dòng sản phẩm chính" có 4 nút lọc nhanh là "Tất cả (4)", "Cải tạo đất", "Giá thể & thoát nước" và "Hạ tầng nông trại". Người dùng bấm vào từng nút để xem riêng nhóm sản phẩm mong muốn.
+  - Có **Công cụ tính liều lượng cải tạo đất & Tác động xanh**: Người dùng nhập diện tích (m2 hoặc ha), độ pH hiện tại và nhóm cây trồng để ước tính ngay lượng bột khoáng MD-CA01 cần dùng (kg / số bao 25 kg), lượng phế thải bê tông được tái chế và lượng CO2 giảm phát thải/khoáng hóa tương đương; có nút bấm gửi thẳng kết quả sang Trợ lý AI hoặc Zalo.
   - Chi tiết 4 sản phẩm hiện có:
     1. Bột khoáng bê tông cải tạo đất chua (Mã MD-CA01 — nhóm Cải tạo đất): hạt 0 đến 2 mm, độ pH tự nhiên 9.5 đến 10.8, dùng bón lót cải tạo đất chua, vườn cây ăn quả, hoa màu; đóng bao 25 kg hoặc bao Jumbo 500 kg.
     2. Cốt liệu bê tông xốp thoát nước (Mã MD-DR02 — nhóm Giá thể & thoát nước): hạt 4 đến 12 mm, độ pH sau xử lý 7.4 đến 8.2, dùng lót đáy chậu, trộn giá thể, luống rau nhà màng chống úng rễ; đóng bao 20 kg hoặc giao rời theo m3.
@@ -58,7 +59,7 @@ KIẾN TRÚC & THÔNG TIN CHI TIẾT VỀ WEBSITE HIỆN TẠI:
     3. Thi công lối đi thấm nước & hệ thống bó luống tại nông trại, nhà màng.
     4. Hợp tác mô hình thí điểm nông nghiệp bền vững cùng hợp tác xã, trang trại, cơ sở nghiên cứu.
   - Quy trình tiếp nhận 4 bước: Trao đổi nhu cầu -> Khảo sát thực địa -> Báo giá & thực hiện -> Theo dõi sau áp dụng.
-  - Khung thông tin liên hệ cuối trang: Email lienhe@mamda-agri.vn, Điện thoại 0900 000 000, Khu vực triển khai toàn quốc (ưu tiên mô hình thí điểm), Giờ làm việc Thứ 2 đến Thứ 7 từ 08:00 đến 17:30.
+  - Cuối trang có **Biểu mẫu 2 chiều** để (1) Nông trại đăng ký nhận mẫu thử nghiệm hoặc (2) Công trình/nhà thầu đăng ký ký gửi phế thải bê tông sạch, kèm khung liên hệ (Zalo/SĐT 0374 357 997, Email lienhe@mamda-agri.vn, Thứ 2 đến Thứ 7 từ 08:00 đến 17:30).
 
 3. Hướng dẫn thao tác 3 nút nổi góc dưới bên phải màn hình:
 - Nút Zalo (màu xanh dương): Mở khung kết nối Zalo gồm mã QR để quét nhanh, số điện thoại 0374 357 997 (có nút sao chép) và nút mở chat Zalo trực tiếp qua zalo.me/0374357997.

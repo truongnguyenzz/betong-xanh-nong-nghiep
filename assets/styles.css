@@ -628,6 +628,427 @@ p {
 }
 
 /* ==========================================================================
+   Pilot Data, Comparison Table & Scientific FAQ (Giới thiệu)
+   ========================================================================== */
+
+.inline-link {
+  color: var(--green);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.inline-link:hover {
+  color: var(--green-dark);
+}
+
+.pilot-note {
+  font-size: 0.86rem;
+  color: var(--gray-muted);
+}
+
+.chart-box {
+  margin-top: 16px;
+  padding: 12px 10px 6px;
+  background-color: var(--bg-soft);
+  border: 1px solid var(--gray-border);
+  border-radius: var(--radius-sm);
+}
+
+.flat-chart {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.chart-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-top: 12px;
+  font-size: 0.82rem;
+  color: var(--gray-muted);
+}
+
+.legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.legend-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.legend-dot--green {
+  background-color: var(--green);
+}
+
+.legend-dot--gray {
+  background-color: #9c9d96;
+}
+
+.pilot-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px solid var(--gray-border);
+}
+
+.pilot-metric {
+  background-color: var(--bg-soft);
+  border: 1px solid var(--gray-border);
+  border-radius: var(--radius-sm);
+  padding: 12px;
+}
+
+.pilot-metric-val {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--green-dark);
+}
+
+.pilot-metric-lbl {
+  font-size: 0.78rem;
+  color: var(--gray-muted);
+  margin-top: 2px;
+}
+
+.data-table--compact th,
+.data-table--compact td {
+  padding: 11px 14px;
+  font-size: 0.86rem;
+}
+
+/* FAQ Accordion */
+.faq-list {
+  margin-top: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-width: 860px;
+}
+
+.faq-item {
+  background-color: var(--white);
+  border: 1px solid var(--gray-border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+
+.faq-question {
+  list-style: none;
+  padding: 18px 22px;
+  font-size: 0.98rem;
+  font-weight: 600;
+  color: var(--ink);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.faq-question::-webkit-details-marker {
+  display: none;
+}
+
+.faq-question::after {
+  content: "+";
+  font-size: 1.25rem;
+  font-weight: 500;
+  color: var(--earth);
+  flex-shrink: 0;
+  line-height: 1;
+}
+
+.faq-item[open] .faq-question::after {
+  content: "−";
+  color: var(--green);
+}
+
+.faq-answer {
+  padding: 0 22px 18px;
+  font-size: 0.92rem;
+  color: var(--gray-muted);
+  line-height: 1.7;
+  border-top: 1px solid var(--gray-light);
+  padding-top: 14px;
+}
+
+/* ==========================================================================
+   Soil Calculator (Sản phẩm) & Two-Way Intake Form (Dịch vụ)
+   ========================================================================== */
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.form-label {
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.form-control {
+  width: 100%;
+  padding: 10px 12px;
+  font-family: inherit;
+  font-size: 0.92rem;
+  color: var(--ink);
+  background-color: var(--white);
+  border: 1px solid var(--gray-border);
+  border-radius: var(--radius-sm);
+  outline: none;
+}
+
+.form-control:focus {
+  border-color: var(--green);
+}
+
+.form-control--area {
+  resize: vertical;
+  min-height: 84px;
+}
+
+.input-combo {
+  display: grid;
+  grid-template-columns: 1fr 124px;
+  gap: 8px;
+}
+
+.calc-card {
+  margin-top: 28px;
+  background-color: var(--white);
+  border: 1px solid var(--gray-border);
+  border-radius: var(--radius-md);
+  padding: 28px;
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: 32px;
+  align-items: start;
+}
+
+.calc-inputs {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.calc-result-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+
+.calc-stat {
+  background-color: var(--bg-soft);
+  border: 1px solid var(--gray-border);
+  border-radius: var(--radius-sm);
+  padding: 16px;
+}
+
+.calc-stat--primary {
+  background-color: var(--green-tint);
+  border-color: #c5dcc9;
+}
+
+.calc-stat-label {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--gray-muted);
+  margin-bottom: 6px;
+}
+
+.calc-stat--primary .calc-stat-label {
+  color: var(--green-dark);
+}
+
+.calc-stat-value {
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.2;
+}
+
+.calc-stat-sub {
+  font-size: 0.78rem;
+  color: var(--gray-muted);
+  margin-top: 4px;
+}
+
+.calc-tip {
+  margin-top: 16px;
+  padding: 12px 14px;
+  background-color: var(--earth-tint);
+  border-left: 3px solid var(--earth);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  font-size: 0.87rem;
+  color: var(--earth-dark);
+}
+
+.calc-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+/* Two-Way Intake Form on Dịch vụ */
+.intake-grid {
+  margin-top: 28px;
+  display: grid;
+  grid-template-columns: 1.35fr 0.65fr;
+  gap: 24px;
+  align-items: start;
+}
+
+.intake-form-card {
+  padding: 28px;
+}
+
+.intake-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  padding: 4px;
+  background-color: var(--bg-soft);
+  border: 1px solid var(--gray-border);
+  border-radius: var(--radius-sm);
+  margin-bottom: 22px;
+}
+
+.intake-tab {
+  padding: 10px 12px;
+  font-family: inherit;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--gray-muted);
+  background-color: transparent;
+  border: none;
+  border-radius: 3px;
+  cursor: pointer;
+}
+
+.intake-tab.is-active {
+  background-color: var(--green);
+  color: var(--white);
+}
+
+.intake-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.form-row-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.intake-submit-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+  margin-top: 4px;
+}
+
+.intake-status {
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: var(--green-dark);
+}
+
+.intake-status.is-error {
+  color: #a93b2f;
+}
+
+.contact-side {
+  background-color: var(--earth-tint);
+  border: 1px solid var(--gray-border);
+  border-radius: var(--radius-md);
+  padding: 28px;
+}
+
+/* AI Quick Replies & Message Phone Bar */
+.chat-quick-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 8px 12px;
+  background-color: var(--white);
+  border-top: 1px solid var(--gray-light);
+}
+
+.chat-quick-chip {
+  padding: 5px 10px;
+  font-family: inherit;
+  font-size: 0.76rem;
+  font-weight: 500;
+  color: var(--earth-dark);
+  background-color: var(--earth-tint);
+  border: 1px solid #e3d6c9;
+  border-radius: 14px;
+  cursor: pointer;
+  text-align: left;
+}
+
+.chat-quick-chip:hover {
+  background-color: #eadfd3;
+}
+
+.chat-phone-strip {
+  padding: 8px 12px;
+  background-color: var(--white);
+  border-bottom: 1px solid var(--gray-light);
+}
+
+.chat-phone-input {
+  width: 100%;
+  padding: 7px 11px;
+  font-family: inherit;
+  font-size: 0.82rem;
+  color: var(--ink);
+  background-color: var(--bg-soft);
+  border: 1px solid var(--gray-border);
+  border-radius: var(--radius-sm);
+  outline: none;
+}
+
+.chat-phone-input:focus {
+  border-color: var(--green);
+  background-color: var(--white);
+}
+
+@media (max-width: 900px) {
+  .calc-card,
+  .intake-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .calc-result-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .form-row-2,
+  .intake-tabs,
+  .pilot-metrics {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ==========================================================================
    Footer
    ========================================================================== */
 
