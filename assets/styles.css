@@ -1136,14 +1136,15 @@ p {
 
 .ba-badge {
   position: absolute;
-  top: 10px;
+  bottom: 10px;
   padding: 4px 9px;
   font-size: 0.74rem;
   font-weight: 600;
   border-radius: var(--radius-sm);
-  background-color: rgba(36, 40, 35, 0.72);
+  background-color: rgba(36, 40, 35, 0.76);
   color: var(--white);
   pointer-events: none;
+  transition: opacity 0.15s ease;
 }
 
 .ba-badge--left {
@@ -1342,40 +1343,97 @@ p {
 }
 
 @media (max-width: 640px) {
+  .container {
+    padding: 0 16px;
+  }
+
+  .header-inner {
+    min-height: 62px;
+    gap: 12px;
+  }
+
+  .brand-name {
+    font-size: 0.98rem;
+  }
+
+  .brand-sub {
+    font-size: 0.72rem;
+  }
+
+  .hero {
+    padding: 36px 0 44px;
+  }
+
   .hero-title {
-    font-size: 1.8rem;
+    font-size: 1.65rem;
+    line-height: 1.28;
+  }
+
+  .hero-lead {
+    font-size: 0.96rem;
+  }
+
+  .page-header {
+    padding: 36px 0 32px;
   }
 
   .page-title {
-    font-size: 1.7rem;
+    font-size: 1.55rem;
+  }
+
+  .section-title {
+    font-size: 1.4rem;
   }
 
   .section {
-    padding: 48px 0;
+    padding: 40px 0;
+  }
+
+  .card,
+  .product-card,
+  .calc-card,
+  .intake-form-card,
+  .contact-side {
+    padding: 18px 16px;
   }
 
   .grid-2,
   .grid-3,
   .grid-4 {
     grid-template-columns: 1fr;
+    gap: 16px;
+    margin-top: 22px;
+  }
+
+  .btn-group {
+    flex-direction: column;
+    margin-top: 22px;
+  }
+
+  .btn-group .btn,
+  .calc-actions .btn,
+  .intake-submit-row .btn {
+    width: 100%;
   }
 
   .nav-toggle {
     display: inline-flex;
+    padding: 7px 12px;
   }
 
   .main-nav {
     display: none;
     position: absolute;
-    top: 72px;
+    top: 62px;
     left: 0;
     right: 0;
     background-color: var(--white);
     border-bottom: 1px solid var(--gray-border);
     flex-direction: column;
     align-items: stretch;
-    padding: 8px 24px 16px;
-    gap: 4px;
+    padding: 8px 16px 16px;
+    gap: 2px;
+    box-shadow: 0 8px 20px rgba(36, 40, 35, 0.08);
   }
 
   .main-nav.is-open {
@@ -1383,17 +1441,80 @@ p {
   }
 
   .nav-link {
-    padding: 12px 0;
+    padding: 12px 4px;
     border-bottom: 1px solid var(--gray-light);
     margin-bottom: 0;
   }
 
-  .nav-link:last-child {
+  .nav-link:last-of-type {
     border-bottom: none;
   }
 
   .nav-link.is-active {
     border-bottom-color: var(--gray-light);
+  }
+
+  .lang-switch {
+    align-self: flex-start;
+    margin-left: 0;
+    margin-top: 10px;
+  }
+
+  /* Tables: smooth horizontal scroll instead of squished 10-line columns */
+  .table-wrap {
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .data-table {
+    min-width: 520px;
+  }
+
+  .data-table th,
+  .data-table td {
+    padding: 10px 12px;
+    font-size: 0.85rem;
+  }
+
+  /* Product spec rows: clean stacked key/value on narrow screens */
+  .spec-row {
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .spec-val {
+    text-align: left;
+  }
+
+  /* FAQ compact padding */
+  .faq-question {
+    padding: 15px 16px;
+    font-size: 0.94rem;
+  }
+
+  .faq-answer {
+    padding: 12px 16px 16px;
+    font-size: 0.88rem;
+  }
+
+  /* Calculator & Intake Form */
+  .input-combo {
+    grid-template-columns: 1fr 110px;
+  }
+
+  .calc-card {
+    gap: 22px;
+  }
+
+  .calc-stat {
+    padding: 14px;
+  }
+
+  .calc-stat-value {
+    font-size: 1.25rem;
+  }
+
+  .site-footer {
+    padding: 32px 0 88px;
   }
 }
 
@@ -1920,19 +2041,59 @@ p {
 
 @media (max-width: 640px) {
   .chat-dock {
-    right: 14px;
-    bottom: 14px;
+    right: 12px;
+    bottom: 12px;
+  }
+
+  .fab-stack {
+    flex-direction: row;
+    gap: 10px;
   }
 
   .fab-btn {
-    width: 48px;
-    height: 48px;
+    width: 46px;
+    height: 46px;
+  }
+
+  .fab-tooltip {
+    display: none;
   }
 
   .chat-panel {
-    right: 14px;
-    bottom: 184px;
-    width: calc(100vw - 28px);
+    left: 12px;
+    right: 12px;
+    bottom: 70px;
+    width: auto;
+    max-width: none;
+    max-height: calc(100vh - 144px);
+    max-height: calc(100dvh - 144px);
+  }
+
+  .chat-messages {
+    height: auto;
+    flex: 1 1 auto;
+    min-height: 180px;
+    max-height: 44dvh;
+    padding: 12px;
+  }
+
+  .chat-quick-bar {
+    padding: 6px 10px;
+  }
+
+  .chat-quick-chip {
+    font-size: 0.74rem;
+    padding: 4px 9px;
+  }
+
+  .chat-zalo-body {
+    padding: 16px;
+    gap: 10px;
+  }
+
+  .chat-zalo-qr {
+    width: 152px;
+    height: 152px;
   }
 }
 

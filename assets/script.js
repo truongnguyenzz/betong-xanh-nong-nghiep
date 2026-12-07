@@ -910,9 +910,14 @@
     var sliders = document.querySelectorAll("[data-ba-slider]");
     sliders.forEach(function (slider) {
       var range = slider.querySelector("[data-ba-range]");
+      var leftBadge = slider.querySelector(".ba-badge--left");
+      var rightBadge = slider.querySelector(".ba-badge--right");
       if (!range) return;
       function updatePos() {
-        slider.style.setProperty("--ba-pos", range.value + "%");
+        var val = Number(range.value);
+        slider.style.setProperty("--ba-pos", val + "%");
+        if (leftBadge) leftBadge.style.opacity = val < 28 ? "0" : "1";
+        if (rightBadge) rightBadge.style.opacity = val > 72 ? "0" : "1";
       }
       range.addEventListener("input", updatePos);
       updatePos();
